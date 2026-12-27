@@ -1353,11 +1353,11 @@
       }, gArrows);
 
       el("rect", {
-        x: 368, y: 88, width: 288, height: 24, rx: 12,
+        x: 356, y: 88, width: 310, height: 24, rx: 12,
         fill: "#fff1f2", stroke: "#fda4af", "stroke-width": 1.1
       }, gArrows);
-      addText(gArrows, 512, 100, "حلقة رجوع: جمل لها محلّ تسدّ موقعاً في (٢–٥)", {
-        size: 10.8, weight: 700, fill: "#9f1239"
+      addText(gArrows, 511, 100, "حلقة رجوع (إدماج وظيفي): جمل تسدّ موقعاً في (٢–٥)", {
+        size: 10.4, weight: 700, fill: "#9f1239"
       });
 
       // Stage 5 Upward Orthogonal Tap Arrows into Stages 2, 3, 4 (exact centers)
@@ -1594,7 +1594,7 @@
 
       const s6Items = [
         { id: "s6_connectors", label: "الأدوات والأساليب الجملية", sub: "الشرط والفاء • الاستفهام • القسم • التعجّب" },
-        { id: "s6_mahall", label: "الجمل التي لها محلّ (٧)", sub: "تدور عبر حلقة الرجوع ← (٢–٥)" },
+        { id: "s6_mahall", label: "الجمل التي لها محلّ (٧)", sub: "إدماج وظيفي (٢–٥) + ارتباط حكمي (٦)" },
         { id: "s6_no_mahall", label: "الجمل التي لا محلّ لها (٧)", sub: "تغادر عبر مسار الخروج ←" },
         { id: "s6_conflicts", label: "الرتبة والحذف والاشتغال", sub: "التقديم والتأخير • الحذف • التنازع" }
       ];
@@ -1668,10 +1668,10 @@
       const gRawabitS6 = el("g", { class: "svg-badge", "data-id": "s6_rawabit" }, root);
       NODE_BOUNDS["s6_rawabit"] = { x: 750, y: 760, w: 250, h: 120 };
       el("rect", {
-        x: 805, y: 836, width: 140, height: 18, rx: 9,
+        x: 815, y: 836, width: 120, height: 18, rx: 9,
         fill: "#ffe4e6", stroke: "#e11d48", "stroke-width": 1.1
       }, gRawabitS6);
-      addText(gRawabitS6, 875, 845, "الروابط (١٠) — الجمل المُضمَّنة", { size: 9.2, weight: 700, fill: "#9f1239" });
+      addText(gRawabitS6, 875, 845, "الروابط الإحالية (١٠)", { size: 9.3, weight: 700, fill: "#9f1239" });
 
       fitToBounds(STAGE_BOUNDS.all, false);
       selectNode(selectedId);
