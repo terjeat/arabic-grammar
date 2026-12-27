@@ -32,6 +32,12 @@ def validate_grammar_data(data: dict) -> list[str]:
         for child_id in item.get("children", []):
             if child_id not in data:
                 errors.append(f"Entry '{key}' references unknown child '{child_id}'.")
+        for hub_id in item.get("hubs", []):
+            if hub_id not in data:
+                errors.append(f"Entry '{key}' references unknown hub '{hub_id}'.")
+        for pid in item.get("principles", []):
+            if pid not in data:
+                errors.append(f"Entry '{key}' references unknown principle '{pid}'.")
 
     return errors
 
