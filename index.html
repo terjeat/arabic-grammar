@@ -847,11 +847,18 @@
 
     .mini-table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
       font-size: 12px;
       line-height: 1.65;
       margin-top: 4px;
     }
+
+    .mini-table.cols-2 th:first-child { width: 32%; }
+    .mini-table.cols-3 th:first-child { width: 24%; }
+    .mini-table.cols-3 th:nth-child(2) { width: 38%; }
+    .mini-table.cols-3 th:nth-child(3) { width: 38%; }
+    .mini-table.cols-4 th:first-child { width: 22%; }
 
     .mini-table th {
       background: #f3f0e8;
@@ -860,6 +867,7 @@
       text-align: right;
       padding: 6px 8px;
       border: 1px solid #e2dccf;
+      overflow-wrap: break-word;
     }
 
     .mini-table td {
@@ -867,6 +875,12 @@
       border: 1px solid #ebe6dc;
       vertical-align: top;
       color: #273242;
+      overflow-wrap: break-word;
+    }
+
+    .mini-table td:first-child {
+      font-weight: 600;
+      color: #0f172a;
     }
 
     .mini-table tr:nth-child(even) td { background: #fcfbf9; }
@@ -3543,8 +3557,9 @@
 
     // INSPECTOR RENDERING (PURE 2-LEVEL INLINE RULES, TABLES, CALLOUTS, POINTERS)
     function renderTableHtml(headers, rows) {
+      const colClass = `cols-${headers.length}`;
       return `
-        <table class="mini-table">
+        <table class="mini-table ${colClass}">
           <thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
           <tbody>
             ${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}
