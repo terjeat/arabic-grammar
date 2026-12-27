@@ -57,6 +57,10 @@ def build(data_path: Path, template_path: Path, out_path: Path) -> None:
     bundled = template.replace(PLACEHOLDER, serialized, 1)
     out_path.write_text(bundled, encoding="utf-8")
 
+    # Keep index.html in sync for GitHub Pages when building the default output.
+    if out_path.resolve() == DEFAULT_OUT.resolve():
+        (ROOT / "index.html").write_text(bundled, encoding="utf-8")
+
     size_kb = out_path.stat().st_size / 1024
     print(f"Built {out_path.name} ({len(data)} entries, {size_kb:.1f} KB)")
 
