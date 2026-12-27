@@ -948,6 +948,123 @@
     .child-btn:hover { background: var(--surface-soft); border-color: #94a3b8; }
     .back-btn { padding: 5px 10px; font-size: 11.5px; border-radius: 8px; }
 
+    .about-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+
+    .about-overlay.open { display: flex; }
+
+    .about-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.18);
+      color: var(--text);
+    }
+
+    .about-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 20px;
+      background: #fcfbf9;
+      border-bottom: 1px solid var(--border);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .about-header h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .about-close {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .about-close:hover { background: var(--surface-soft); color: #0f172a; }
+
+    .about-body {
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .about-tagline {
+      margin: 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border-right: 3px solid #1e3a5f;
+      font-family: "Amiri", "Traditional Arabic", serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.7;
+    }
+
+    .about-lead {
+      margin: 0;
+      font-size: 13.8px;
+      line-height: 1.95;
+      color: #1e293b;
+    }
+
+    .about-subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .about-principles {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .about-principles li {
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #fcfbf9;
+      border: 1px solid #ece7dc;
+      font-size: 13.2px;
+      line-height: 1.85;
+      color: #273242;
+    }
+
+    .about-principles li strong {
+      color: #0f172a;
+    }
+
     @media (max-width: 980px) {
       .workspace { flex-direction: column; }
       .inspector-resizer { display: none; }
@@ -972,7 +1089,7 @@
         <div class="brand-mark">ع</div>
         <div>
           <h1 class="brand-title">معمارية الإعراب المنهجية <span>— النموذج السداسي التوليدي</span></h1>
-          <p class="brand-sub">١. آلة الإعراب ← ٢. النواة الإسنادية ← ٣. النواسخ (اختياري) ← ٤. المكمّلات والجر + ٥. مسار التوابع + ٦. إطار الجمل وحلقة الرجوع</p>
+          <p class="brand-sub">قِلّةُ الأصول، وسَعةُ التفريع: خريطةٌ تفسيريةٌ لترابط أبواب النحو.</p>
         </div>
       </div>
 
@@ -993,6 +1110,7 @@
           <div id="search-results" class="search-results"></div>
         </div>
 
+        <button id="btn-about" class="btn" title="عن المعمارية ومنهجها">عن المعمارية</button>
         <button id="btn-toggle-inspector" class="btn">إخفاء البطاقة</button>
         <button id="btn-export" class="btn btn-primary" title="تصدير المخطط بصيغة متجهية SVG (1:1)">⬇ تصدير SVG</button>
       </div>
@@ -1045,6 +1163,25 @@
         <div id="inspector-body" class="inspector-body"></div>
       </aside>
     </main>
+  </div>
+
+  <div id="about-modal" class="about-overlay" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="about-card">
+      <div class="about-header">
+        <h2 id="about-title">عن المعمارية ومنهجها</h2>
+        <button id="btn-about-close" class="about-close" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div class="about-body">
+        <p class="about-tagline">قِلّةُ الأصول، وسَعةُ التفريع: خريطةٌ تفسيريةٌ لترابط أبواب النحو.</p>
+        <p class="about-lead">تقوم هذه المعمارية على ردِّ الظواهر النحوية المتعدّدة إلى أصولٍ تفسيريةٍ مشتركة، وكشفِ العلاقات التي تجمع بين الأبواب المختلفة؛ فلا يُحفَظ الحكمُ منعزلاً عن علّته، ولا تُدرَس الظاهرةُ منفصلةً عن نظائرها، بل يُستعاض عن كثرة المحفوظات بقلّة الأصول وسعةِ ما يتفرّع عنها.</p>
+        <h3 class="about-subtitle">مبادئ البناء:</h3>
+        <ul class="about-principles">
+          <li><strong>لا حكمَ بلا علّة:</strong> تُربَط كلُّ عقدةٍ رئيسةٍ بأصلها التفسيري، لا بمجرّد تسميتها الاصطلاحية.</li>
+          <li><strong>ربطُ النظائر لا تكرارُها:</strong> القاعدةُ الواحدةُ التي تُشغِّل أبوابًا متعدّدة—كالتعلّق والضمير المستتر في الخبر والحال والنعت والصلة—تُعرَّف مرّةً واحدة وتُوصَل بمواضعها.</li>
+          <li><strong>الأصولُ على الخريطة، والتفاصيلُ في اللوحة الجانبية:</strong> تبقى المبادئُ التوليدية ظاهرةً على السطح البصري، وتُطوى القوائمُ التفصيلية—كروابط الجملة العشرة—على بُعد نقرةٍ واحدة.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -2092,6 +2229,21 @@
       tabSvg.classList.remove("active");
       viewport.style.display = "none";
       cardsView.classList.add("active");
+    });
+
+    const btnAbout = document.getElementById("btn-about");
+    const aboutModal = document.getElementById("about-modal");
+    const btnAboutClose = document.getElementById("btn-about-close");
+    function setAboutOpen(open) {
+      aboutModal.classList.toggle("open", open);
+    }
+    btnAbout.addEventListener("click", () => setAboutOpen(true));
+    btnAboutClose.addEventListener("click", () => setAboutOpen(false));
+    aboutModal.addEventListener("click", (e) => {
+      if (e.target === aboutModal) setAboutOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && aboutModal.classList.contains("open")) setAboutOpen(false);
     });
 
     const btnToggleInspector = document.getElementById("btn-toggle-inspector");
