@@ -458,6 +458,123 @@
       direction: ltr;
     }
 
+    .principles-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 26px 42px;
+      display: none;
+      background: var(--bg);
+    }
+
+    .principles-view.active { display: block; }
+
+    .principles-hero {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .principles-hero h2 {
+      margin: 0 0 6px;
+      font-size: 17.5px;
+      color: #0f172a;
+    }
+
+    .principles-hero p {
+      margin: 0 0 12px;
+      font-size: 13.2px;
+      line-height: 1.85;
+      color: #334155;
+    }
+
+    .dimensions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .dimension-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 12.4px;
+      line-height: 1.75;
+      color: #334155;
+    }
+
+    .dimension-box strong {
+      display: block;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .principle-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 15px 16px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .principle-card:hover {
+      border-color: #475569;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+    }
+
+    .principle-card.selected {
+      border-color: #1e3a5f;
+      border-width: 2px;
+      background: #f8fafc;
+      box-shadow: 0 6px 18px rgba(30, 58, 95, 0.1);
+    }
+
+    .principle-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .principle-card h4 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .principle-stages-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+
+    .principle-card p {
+      margin: 0;
+      font-size: 12.3px;
+      line-height: 1.7;
+      color: #475569;
+    }
+
     .cards-view {
       flex: 1;
       overflow-y: auto;
@@ -1102,6 +1219,7 @@
         <div class="view-switch">
           <button id="tab-svg" class="view-tab active">المخطط الهندسي (SVG)</button>
           <button id="tab-cards" class="view-tab">العرض التفصيلي (بطاقات)</button>
+          <button id="tab-principles" class="view-tab">الضوابط المشتركة (٧)</button>
         </div>
 
         <div class="search-wrap">
@@ -1149,6 +1267,7 @@
       </section>
 
       <section id="cards-view" class="cards-view"></section>
+      <section id="principles-view" class="principles-view"></section>
 
       <div id="inspector-resizer" class="inspector-resizer" title="اسحب لتغيير عرض البطاقة (نقر مزدوج لإعادة الضبط)"></div>
 
@@ -1179,6 +1298,7 @@
           <li><strong>لا حكمَ بلا علّة:</strong> تُربَط كلُّ عقدةٍ رئيسةٍ بأصلها التفسيري، لا بمجرّد تسميتها الاصطلاحية.</li>
           <li><strong>ربطُ النظائر لا تكرارُها:</strong> القاعدةُ الواحدةُ التي تُشغِّل أبوابًا متعدّدة—كالتعلّق والضمير المستتر في الخبر والحال والنعت والصلة—تُعرَّف مرّةً واحدة وتُوصَل بمواضعها.</li>
           <li><strong>الأصولُ على الخريطة، والتفاصيلُ في اللوحة الجانبية:</strong> تبقى المبادئُ التوليدية ظاهرةً على السطح البصري، وتُطوى القوائمُ التفصيلية—كروابط الجملة العشرة—على بُعد نقرةٍ واحدة.</li>
+          <li><strong>بُعدان متكاملان دون مرحلةٍ سابعة:</strong> <em>المنظومات الست</em> تُحدّد أين تقع الظاهرة وما وظيفتها، و<em>الضوابط المشتركة السبعة</em> تكشف الأصول التفسيرية العابرة التي تُفسّر سلوكها عبر النظام كلّه.</li>
         </ul>
       </div>
     </div>
@@ -2063,7 +2183,7 @@
       document.querySelectorAll("#diagram-svg [data-id]").forEach(n => {
         n.classList.toggle("selected", n.getAttribute("data-id") === id);
       });
-      document.querySelectorAll(".module-card").forEach(c => {
+      document.querySelectorAll(".module-card, .principle-card").forEach(c => {
         c.classList.toggle("selected", c.getAttribute("data-card-id") === id);
       });
 
@@ -2101,7 +2221,7 @@
 
       body.innerHTML = `
         <div class="breadcrumb">
-          <span>النموذج السداسي</span><span>←</span>
+          <span>${item.kind === "principle" ? "الضوابط المشتركة" : "النموذج السداسي"}</span><span>←</span>
           ${parentObj ? `<span class="crumb-link" data-jump="${parentObj.id}">${parentObj.shortTitle}</span><span>←</span>` : ""}
           <strong>${item.title}</strong>
         </div>
@@ -2212,23 +2332,76 @@
       });
     }
 
+    const PRINCIPLE_IDS = [
+      "p_amil", "p_muqaddar", "p_taalluq", "p_damir",
+      "p_lafz_mahall", "p_asl_tahwil", "p_ifrad_tarkib"
+    ];
+
+    function buildPrinciplesView() {
+      const pv = document.getElementById("principles-view");
+      pv.innerHTML = `
+        <div class="principles-hero">
+          <h2>الضوابط المشتركة — البُعد التفسيري العابر للمراحل الست</h2>
+          <p>تعمل هذه الأصول السبعة بوصفها بُعداً تفسيرياً موازياً دون إضافة مرحلة سابعة إلى المخطط؛ فكلّ ضابطٍ منها يجمع النظائر المتفرّقة في المراحل (١–٦) تحت علّةٍ نحويةٍ واحدة، ويمكن الوصول إليه مباشرةً من العقد المرتبطة به.</p>
+          <div class="dimensions-grid">
+            <div class="dimension-box">
+              <strong>البُعد الأوّل — المنظومات الست (١–٦)</strong>
+              أين تقع الظاهرة النحوية، وما موقعها ووظيفتها في بنية الجملة؟
+            </div>
+            <div class="dimension-box">
+              <strong>البُعد الثاني — الضوابط المشتركة (٧)</strong>
+              ما الأصول التفسيرية العابرة التي تُفسّر سلوكها وترابطها عبر النظام؟
+            </div>
+          </div>
+        </div>
+        <div class="principles-grid">
+          ${PRINCIPLE_IDS.map(pid => {
+            const p = GRAMMAR_DATA[pid];
+            return `
+              <div class="principle-card" data-card-id="${pid}">
+                <div class="principle-card-top">
+                  <h4>${p.title}</h4>
+                  <span class="principle-stages-pill">المراحل: ${p.stages}</span>
+                </div>
+                <p>${p.scope}</p>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      pv.querySelectorAll("[data-card-id]").forEach(elP => {
+        elP.addEventListener("click", () => {
+          const pid = elP.getAttribute("data-card-id");
+          selectNode(pid);
+          if (inspectorEl.classList.contains("collapsed")) toggleInspector(false);
+        });
+      });
+    }
+
     const tabSvg = document.getElementById("tab-svg");
     const tabCards = document.getElementById("tab-cards");
+    const tabPrinciples = document.getElementById("tab-principles");
     const cardsView = document.getElementById("cards-view");
+    const principlesView = document.getElementById("principles-view");
 
-    tabSvg.addEventListener("click", () => {
-      tabSvg.classList.add("active");
-      tabCards.classList.remove("active");
-      viewport.style.display = "block";
-      cardsView.classList.remove("active");
-      fitToBounds(STAGE_BOUNDS.all, false);
-    });
+    function setViewMode(mode) {
+      tabSvg.classList.toggle("active", mode === "svg");
+      tabCards.classList.toggle("active", mode === "cards");
+      tabPrinciples.classList.toggle("active", mode === "principles");
+      viewport.style.display = mode === "svg" ? "block" : "none";
+      cardsView.classList.toggle("active", mode === "cards");
+      principlesView.classList.toggle("active", mode === "principles");
+      if (mode === "svg") fitToBounds(STAGE_BOUNDS.all, false);
+    }
 
-    tabCards.addEventListener("click", () => {
-      tabCards.classList.add("active");
-      tabSvg.classList.remove("active");
-      viewport.style.display = "none";
-      cardsView.classList.add("active");
+    tabSvg.addEventListener("click", () => setViewMode("svg"));
+    tabCards.addEventListener("click", () => setViewMode("cards"));
+    tabPrinciples.addEventListener("click", () => {
+      setViewMode("principles");
+      if (!GRAMMAR_DATA[selectedId] || GRAMMAR_DATA[selectedId].kind !== "principle") {
+        selectNode("p_amil");
+      }
     });
 
     const btnAbout = document.getElementById("btn-about");
@@ -2431,6 +2604,7 @@
     });
 
     buildCardsView();
+    buildPrinciplesView();
     buildDiagram();
   </script>
 </body>
