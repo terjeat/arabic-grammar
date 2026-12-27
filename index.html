@@ -514,9 +514,49 @@
     .module-card h4 { margin: 0 0 5px; font-size: 14px; color: #0f172a; }
     .module-card p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
 
+    .inspector-resizer {
+      width: 7px;
+      cursor: col-resize;
+      background: transparent;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 29;
+      touch-action: none;
+      transition: background 0.15s ease;
+    }
+
+    .inspector-resizer::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 3px;
+      height: 44px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      opacity: 0.7;
+      transition: background 0.15s ease, height 0.15s ease, opacity 0.15s ease;
+    }
+
+    .inspector-resizer:hover,
+    .inspector-resizer.dragging {
+      background: rgba(15, 23, 42, 0.05);
+    }
+
+    .inspector-resizer:hover::after,
+    .inspector-resizer.dragging::after {
+      background: #475569;
+      height: 64px;
+      opacity: 1;
+    }
+
+    .inspector-resizer.hidden { display: none; }
+
     .inspector {
       width: 465px;
-      max-width: 46vw;
+      min-width: 320px;
+      max-width: 80vw;
       background: var(--surface);
       border-right: 1px solid var(--border);
       display: flex;
@@ -527,8 +567,11 @@
       transition: width 0.2s ease, opacity 0.2s ease;
     }
 
+    .inspector.resizing { transition: none; }
+
     .inspector.collapsed {
-      width: 0;
+      width: 0 !important;
+      min-width: 0;
       max-width: 0;
       border-right: none;
       overflow: hidden;
@@ -887,8 +930,10 @@
 
     @media (max-width: 980px) {
       .workspace { flex-direction: column; }
+      .inspector-resizer { display: none; }
       .inspector {
-        width: 100%;
+        width: 100% !important;
+        min-width: 0;
         max-width: 100%;
         height: 46vh;
         border-right: none;
@@ -965,6 +1010,8 @@
       </section>
 
       <section id="cards-view" class="cards-view"></section>
+
+      <div id="inspector-resizer" class="inspector-resizer" title="اسحب لتغيير عرض البطاقة (نقر مزدوج لإعادة الضبط)"></div>
 
       <aside id="inspector" class="inspector">
         <div class="inspector-header">
@@ -3822,10 +3869,71 @@
     });
 
     const btnToggleInspector = document.getElementById("btn-toggle-inspector");
+    const inspectorEl = document.getElementById("inspector");
+    const inspectorResizer = document.getElementById("inspector-resizer");
+
+    (function initInspectorResize() {
+      const STORAGE_KEY = "arabic_grammar_inspector_w";
+      try {
+        const saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        if (saved && saved >= 320 && saved <= Math.round(window.innerWidth * 0.8)) {
+          inspectorEl.style.width = saved + "px";
+        }
+      } catch (_) {}
+
+      let dragging = false;
+      let startX = 0;
+      let startW = 465;
+
+      inspectorResizer.addEventListener("pointerdown", (e) => {
+        if (window.innerWidth <= 980 || inspectorEl.classList.contains("collapsed")) return;
+        dragging = true;
+        startX = e.clientX;
+        startW = inspectorEl.getBoundingClientRect().width;
+        inspectorEl.classList.add("resizing");
+        inspectorResizer.classList.add("dragging");
+        document.body.style.cursor = "col-resize";
+        document.body.style.userSelect = "none";
+        inspectorResizer.setPointerCapture(e.pointerId);
+      });
+
+      inspectorResizer.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        // In RTL, inspector is on the left; dragging right increases its width.
+        const maxW = Math.max(360, Math.round(window.innerWidth * 0.8));
+        const nextW = Math.min(maxW, Math.max(320, Math.round(startW + (e.clientX - startX))));
+        inspectorEl.style.width = nextW + "px";
+      });
+
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        inspectorEl.classList.remove("resizing");
+        inspectorResizer.classList.remove("dragging");
+        document.body.style.cursor = "";
+        document.body.style.userSelect = "";
+        try {
+          if (e && inspectorResizer.hasPointerCapture(e.pointerId)) {
+            inspectorResizer.releasePointerCapture(e.pointerId);
+          }
+          localStorage.setItem(STORAGE_KEY, String(Math.round(inspectorEl.getBoundingClientRect().width)));
+        } catch (_) {}
+      }
+
+      inspectorResizer.addEventListener("pointerup", endDrag);
+      inspectorResizer.addEventListener("pointercancel", endDrag);
+
+      inspectorResizer.addEventListener("dblclick", () => {
+        inspectorEl.style.width = "465px";
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      });
+    })();
+
     function toggleInspector(forceCollapse = null) {
       const insp = document.getElementById("inspector");
       const collapse = forceCollapse !== null ? forceCollapse : !insp.classList.contains("collapsed");
       insp.classList.toggle("collapsed", collapse);
+      inspectorResizer.classList.toggle("hidden", collapse);
       btnToggleInspector.textContent = collapse ? "إظهار البطاقة" : "إخفاء البطاقة";
       setTimeout(() => {
         if (viewport.style.display !== "none") fitToBounds(STAGE_BOUNDS.all, true);
