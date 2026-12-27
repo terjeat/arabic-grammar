@@ -322,9 +322,14 @@
       50% { stroke: #dc2626; stroke-width: 6; fill: #fde68a; }
     }
     .svg-subnode.svg-flash > rect,
-    .svg-node.svg-flash > rect:first-of-type {
+    .svg-node.svg-flash > rect:first-of-type,
+    .svg-badge.svg-flash > rect {
       animation: svgNodePulse 0.6s ease-in-out 3;
     }
+
+    .svg-badge { cursor: pointer; }
+    .svg-badge:hover > rect { stroke-width: 1.9 !important; }
+    .svg-badge.selected > rect { stroke-width: 2.3 !important; }
     .svg-subnode.search-hit > rect,
     .svg-node.search-hit > rect:first-of-type {
       stroke: #dc2626 !important;
@@ -401,6 +406,7 @@
     .legend-line.teal { border-top: 2.5px dashed #0f766e; }
     .legend-line.purple { border-top: 2.5px solid #6d28d9; }
     .legend-line.crimson { border-top: 2.5px dashed #9f1239; }
+    .legend-line.sky { border-top: 2px dashed #3b82f6; }
 
     .zoom-controls {
       position: absolute;
@@ -1012,6 +1018,7 @@
           <span class="legend-item"><span class="legend-line teal"></span> تعديل اختياري (النواسخ)</span>
           <span class="legend-item"><span class="legend-line purple"></span> وراثة إعرابية (التوابع)</span>
           <span class="legend-item"><span class="legend-line crimson"></span> حلقة رجوع (محل الجمل ← ٢–٥)</span>
+          <span class="legend-item"><span class="legend-line sky"></span> امتداد المتعلَّق والضمير (٢ ← ٤•٥•٦)</span>
         </div>
 
         <div class="zoom-controls">
@@ -1096,7 +1103,8 @@
         { id: "arrow-teal", color: "#0f766e" },
         { id: "arrow-purple", color: "#6d28d9" },
         { id: "arrow-crimson", color: "#9f1239" },
-        { id: "arrow-slate", color: "#64748b" }
+        { id: "arrow-slate", color: "#64748b" },
+        { id: "arrow-sky", color: "#3b82f6" }
       ].forEach(m => {
         const mk = el("marker", {
           id: m.id, viewBox: "0 0 10 10", refX: "8.5", refY: "5",
@@ -1319,10 +1327,12 @@
             x: cfg.x + 12, y: cy, width: cfg.w - 24, height: cardH, rx: 9,
             fill: "rgba(255,255,255,0.94)", stroke: cfg.itemStroke, "stroke-width": 1.2
           }, sg);
-          addText(sg, cfg.x + cfg.w / 2, cy + cardH / 2 - 9, item.label, {
+          const titleOffY = item.hasBadges ? -18 : -9;
+          const subOffY = item.hasBadges ? -1 : 11;
+          addText(sg, cfg.x + cfg.w / 2, cy + cardH / 2 + titleOffY, item.label, {
             size: 12.5, weight: 700, fill: "#0f172a"
           });
-          addText(sg, cfg.x + cfg.w / 2, cy + cardH / 2 + 11, item.sub, {
+          addText(sg, cfg.x + cfg.w / 2, cy + cardH / 2 + subOffY, item.sub, {
             size: 10.4, weight: 500, fill: "#526071"
           });
         });
@@ -1353,7 +1363,7 @@
         subtitle: "قطبا الإسناد وأشباه الفعل العاملة",
         items: [
           { id: "s2_musnad_ilayhi", label: "المُسند إليه (المحكوم عليه)", sub: "الفاعل • نائب الفاعل • المبتدأ" },
-          { id: "s2_musnad", label: "المُسند (المحكوم به)", sub: "الفعل التامّ • اسم الفعل • الخبر" },
+          { id: "s2_musnad", label: "المُسند (المحكوم به)", sub: "الفعل التامّ • اسم الفعل • الخبر", hasBadges: true },
           { id: "s2_shibh_fil", label: "أشباه الفعل العاملة", sub: "المصدر • اسم الفاعل/المفعول • الصفة المشبّهة" }
         ]
       });
@@ -1459,9 +1469,72 @@
           x: cx, y: 782, width: busW, height: 78, rx: 9,
           fill: "rgba(255,255,255,0.97)", stroke: "#fda4af", "stroke-width": 1.2
         }, sg);
-        addText(sg, cx + busW / 2, 809, item.label, { size: 12.2, weight: 700, fill: "#0f172a" });
-        addText(sg, cx + busW / 2, 834, item.sub, { size: 10.2, weight: 500, fill: "#881337" });
+        const isMahall = item.id === "s6_mahall";
+        addText(sg, cx + busW / 2, isMahall ? 801 : 809, item.label, { size: 12.2, weight: 700, fill: "#0f172a" });
+        addText(sg, cx + busW / 2, isMahall ? 821 : 834, item.sub, { size: 10.2, weight: 500, fill: "#881337" });
       });
+
+      // SHARED MARKER 1: Muta'alliq + Hidden Damir (Stage 2 -> light dashed lines to 4, 5, 6)
+      const gSharedLines = el("g", { id: "shared-marker-lines", opacity: "0.78" }, root);
+      const dashAttrs = {
+        fill: "none", stroke: "#3b82f6", "stroke-width": 1.35, "stroke-dasharray": "4 4"
+      };
+      // Trunk from Stage 2 badge right edge down the clean right corridor (x=1255)
+      el("path", { d: "M 1222 409 L 1255 409 L 1255 726", ...dashAttrs }, gSharedLines);
+      // Branch -> Stage 4 (Hal: s4_hal_tamyiz) via clean strip y=547 and left channel x=252
+      el("path", {
+        d: "M 1255 547 L 252 547 L 252 318 L 279 318",
+        ...dashAttrs, "marker-end": "url(#arrow-sky)"
+      }, gSharedLines);
+      el("rect", { x: 237, y: 329, width: 30, height: 15, rx: 7, fill: "#eff6ff", stroke: "#93c5fd", "stroke-width": 0.9 }, gSharedLines);
+      addText(gSharedLines, 252, 336.5, "حال", { size: 8.8, weight: 700, fill: "#1d4ed8" });
+
+      // Branch -> Stage 5 (Na't: s5_nat)
+      el("path", {
+        d: "M 1255 666 L 1229 666",
+        ...dashAttrs, "marker-end": "url(#arrow-sky)"
+      }, gSharedLines);
+      el("rect", { x: 1239, y: 642, width: 30, height: 15, rx: 7, fill: "#eff6ff", stroke: "#93c5fd", "stroke-width": 0.9 }, gSharedLines);
+      addText(gSharedLines, 1254, 649.5, "نعت", { size: 8.8, weight: 700, fill: "#1d4ed8" });
+
+      // Branch -> Stage 6 (Sila: s6_no_mahall) via clean corridor y=726
+      el("path", {
+        d: "M 1255 726 L 636 726 L 636 779",
+        ...dashAttrs, "marker-end": "url(#arrow-sky)"
+      }, gSharedLines);
+
+      // Clickable Sila note pill on the dashed line
+      const gSilaNote = el("g", { class: "svg-badge", "data-id": "s2_mutaalliq" }, root);
+      el("rect", {
+        x: 682, y: 717, width: 156, height: 18, rx: 9,
+        fill: "#eff6ff", stroke: "#60a5fa", "stroke-width": 1
+      }, gSilaNote);
+      addText(gSilaNote, 760, 726, "صلة (تُقدَّر فعلاً: استقرّ)", { size: 9.2, weight: 700, fill: "#1d4ed8" });
+
+      // Stage 2 Badge: Muta'alliq + hidden damir (under shibh al-jumla inside s2_musnad)
+      const gMutaalliqBadge = el("g", { class: "svg-badge", "data-id": "s2_mutaalliq" }, root);
+      NODE_BOUNDS["s2_mutaalliq"] = { x: 940, y: 320, w: 325, h: 125 };
+      el("rect", {
+        x: 1054, y: 400, width: 168, height: 18, rx: 9,
+        fill: "#dbeafe", stroke: "#3b82f6", "stroke-width": 1.1
+      }, gMutaalliqBadge);
+      addText(gMutaalliqBadge, 1138, 409, "المتعلَّق + الضمير المستتر", { size: 9.4, weight: 700, fill: "#1e40af" });
+
+      // SHARED MARKER 2: Rawabit (Linkage) tags attached to Stage 2 (clausal khabar) & Stage 6 (embedded clauses)
+      const gRawabitS2 = el("g", { class: "svg-badge", "data-id": "s6_rawabit" }, root);
+      el("rect", {
+        x: 970, y: 400, width: 78, height: 18, rx: 9,
+        fill: "#ffe4e6", stroke: "#e11d48", "stroke-width": 1.1
+      }, gRawabitS2);
+      addText(gRawabitS2, 1009, 409, "الروابط (١٠)", { size: 9.4, weight: 700, fill: "#9f1239" });
+
+      const gRawabitS6 = el("g", { class: "svg-badge", "data-id": "s6_rawabit" }, root);
+      NODE_BOUNDS["s6_rawabit"] = { x: 750, y: 760, w: 250, h: 120 };
+      el("rect", {
+        x: 805, y: 836, width: 140, height: 18, rx: 9,
+        fill: "#ffe4e6", stroke: "#e11d48", "stroke-width": 1.1
+      }, gRawabitS6);
+      addText(gRawabitS6, 875, 845, "الروابط (١٠) — الجمل المُضمَّنة", { size: 9.2, weight: 700, fill: "#9f1239" });
 
       fitToBounds(STAGE_BOUNDS.all, false);
       selectNode(selectedId);
