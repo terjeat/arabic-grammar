@@ -512,6 +512,34 @@
       margin-bottom: 2px;
     }
 
+    .principle-family {
+      margin-bottom: 20px;
+    }
+
+    .principle-family-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 0 4px 6px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+
+    .principle-family-head h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+
+    .principle-family-head span {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
     .principles-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -2332,9 +2360,22 @@
       });
     }
 
-    const PRINCIPLE_IDS = [
-      "p_amil", "p_muqaddar", "p_taalluq", "p_damir",
-      "p_lafz_mahall", "p_asl_tahwil", "p_ifrad_tarkib"
+    const PRINCIPLE_FAMILIES = [
+      {
+        title: "١. العلاقات النحوية",
+        question: "كيف ترتبط العناصر؟",
+        ids: ["p_amil", "p_taalluq", "p_damir"]
+      },
+      {
+        title: "٢. الظهور والتقدير",
+        question: "كيف تظهر البنية أو تُقدَّر؟",
+        ids: ["p_muqaddar", "p_lafz_mahall"]
+      },
+      {
+        title: "٣. التوليد والتركيب",
+        question: "كيف تتحوّل العناصر وتتركّب؟",
+        ids: ["p_asl_tahwil", "p_ifrad_tarkib"]
+      }
     ];
 
     function buildPrinciplesView() {
@@ -2342,32 +2383,40 @@
       pv.innerHTML = `
         <div class="principles-hero">
           <h2>الضوابط المشتركة — البُعد التفسيري العابر للمراحل الست</h2>
-          <p>تعمل هذه الأصول السبعة بوصفها بُعداً تفسيرياً موازياً دون إضافة مرحلة سابعة إلى المخطط؛ فكلّ ضابطٍ منها يجمع النظائر المتفرّقة في المراحل (١–٦) تحت علّةٍ نحويةٍ واحدة، ويمكن الوصول إليه مباشرةً من العقد المرتبطة به.</p>
+          <p>تعمل هذه الأصول السبعة بوصفها بُعداً تفسيرياً موازياً دون إضافة مرحلة سابعة إلى المخطط، وتنتظم في ثلاث عائلات كبرى (العلاقات — الظهور والتقدير — التوليد والتركيب) لتسهيل استدعائها وربط النظائر عبر المراحل (١–٦).</p>
           <div class="dimensions-grid">
             <div class="dimension-box">
               <strong>البُعد الأوّل — المنظومات الست (١–٦)</strong>
               أين تقع الظاهرة النحوية، وما موقعها ووظيفتها في بنية الجملة؟
             </div>
             <div class="dimension-box">
-              <strong>البُعد الثاني — الضوابط المشتركة (٧)</strong>
+              <strong>البُعد الثاني — الضوابط المشتركة (٧ في ٣ عائلات)</strong>
               ما الأصول التفسيرية العابرة التي تُفسّر سلوكها وترابطها عبر النظام؟
             </div>
           </div>
         </div>
-        <div class="principles-grid">
-          ${PRINCIPLE_IDS.map(pid => {
-            const p = GRAMMAR_DATA[pid];
-            return `
-              <div class="principle-card" data-card-id="${pid}">
-                <div class="principle-card-top">
-                  <h4>${p.title}</h4>
-                  <span class="principle-stages-pill">المراحل: ${p.stages}</span>
-                </div>
-                <p>${p.scope}</p>
-              </div>
-            `;
-          }).join("")}
-        </div>
+        ${PRINCIPLE_FAMILIES.map(fam => `
+          <div class="principle-family">
+            <div class="principle-family-head">
+              <h3>${fam.title}</h3>
+              <span>${fam.question}</span>
+            </div>
+            <div class="principles-grid">
+              ${fam.ids.map(pid => {
+                const p = GRAMMAR_DATA[pid];
+                return `
+                  <div class="principle-card" data-card-id="${pid}">
+                    <div class="principle-card-top">
+                      <h4>${p.title}</h4>
+                      <span class="principle-stages-pill">المراحل: ${p.stages}</span>
+                    </div>
+                    <p>${p.scope}</p>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `).join("")}
       `;
 
       pv.querySelectorAll("[data-card-id]").forEach(elP => {
