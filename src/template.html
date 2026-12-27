@@ -1808,7 +1808,7 @@
         }).join("");
       }
       inner += renderPointersHtml(sec.pointers);
-      const defaultOpen = sec.kind === "blocks" ? " open" : "";
+      const defaultOpen = (sec.kind === "blocks" || sec.open) ? " open" : "";
       return `<details class="inline-section" data-sec-idx="${idx}"${defaultOpen}><summary class="inline-section-title">${sec.heading}</summary>${inner}</details>`;
     }
 
