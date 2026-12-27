@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معمارية الإعراب المنهجية — النموذج السداسي التوليدي (v2.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --surface: #ffffff;
+      --surface-soft: #f5f2eb;
+      --border: #e4ded2;
+      --text: #1c2430;
+      --muted: #5d6775;
+      --stage1: #1e3a5f;
+      --stage2: #1d4ed8;
+      --stage3: #0f766e;
+      --stage4: #b45309;
+      --stage5: #6d28d9;
+      --stage6: #9f1239;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "IBM Plex Sans Arabic", "SF Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 40;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #f8f6f1;
+      display: grid;
+      place-items: center;
+      font-family: "Amiri", serif;
+      font-size: 23px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .history-nav {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .history-btn {
+      border: none;
+      background: transparent;
+      color: #0f172a;
+      width: 30px;
+      height: 28px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .history-btn:hover:not(:disabled) {
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .history-btn:disabled {
+      color: var(--muted);
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-tab.active {
+      background: #fff;
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 280px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 34px 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: #1e3a5f;
+      background: #fff;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      font-size: 13px;
+    }
+
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      left: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      max-height: 360px;
+      overflow-y: auto;
+      display: none;
+      z-index: 80;
+    }
+
+    .search-results.open { display: block; }
+
+    .search-item {
+      padding: 9px 13px;
+      border-bottom: 1px solid #f1ede5;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: #f8f6f1; }
+
+    .search-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .search-item-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--surface-soft); }
+
+    .btn-primary {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .btn-primary:hover { background: #1e293b; }
+
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    .stage-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg);
+      background-image: radial-gradient(#d8d2c5 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .stage-viewport.dragging { cursor: grabbing; }
+
+    #diagram-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transform: translateZ(0);
+      will-change: transform;
+    }
+
+    .svg-node { cursor: pointer; }
+    .svg-node:hover > rect:first-of-type { stroke-width: 2.2 !important; }
+    .svg-node.selected > rect:first-of-type {
+      stroke-width: 3 !important;
+    }
+
+    .svg-subnode { cursor: pointer; }
+    .svg-subnode:hover > rect {
+      fill: #ffffff !important;
+      stroke-width: 1.8 !important;
+    }
+    .svg-subnode.selected > rect {
+      fill: #ffffff !important;
+      stroke-width: 2.6 !important;
+    }
+    @keyframes svgNodePulse {
+      0%, 100% { stroke: #d97706; stroke-width: 4.5; fill: #fef3c7; }
+      50% { stroke: #dc2626; stroke-width: 6; fill: #fde68a; }
+    }
+    .svg-subnode.svg-flash > rect,
+    .svg-node.svg-flash > rect:first-of-type {
+      animation: svgNodePulse 0.6s ease-in-out 3;
+    }
+    .svg-subnode.search-hit > rect,
+    .svg-node.search-hit > rect:first-of-type {
+      stroke: #dc2626 !important;
+      stroke-width: 2.6 !important;
+      fill: #fef2f2 !important;
+    }
+
+    .quick-bar {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      z-index: 22;
+      max-width: calc(100% - 28px);
+      overflow-x: auto;
+    }
+
+    .q-pill {
+      border: none;
+      background: transparent;
+      color: #334155;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .q-pill:hover { background: var(--surface-soft); }
+    .q-pill.active { background: #0f172a; color: #fff; }
+    .q-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .canvas-legend {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: #334155;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      z-index: 20;
+      max-width: calc(100% - 310px);
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-line { width: 20px; height: 0; border-top: 2.5px solid #1e3a5f; }
+    .legend-line.blue { border-top: 2.5px solid #1d4ed8; }
+    .legend-line.teal { border-top: 2.5px dashed #0f766e; }
+    .legend-line.purple { border-top: 2.5px solid #6d28d9; }
+    .legend-line.crimson { border-top: 2.5px dashed #9f1239; }
+
+    .zoom-controls {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      padding: 4px 6px;
+      gap: 4px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+      z-index: 20;
+    }
+
+    .zoom-btn {
+      height: 30px;
+      min-width: 30px;
+      padding: 0 8px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-btn:hover { background: var(--surface-soft); }
+    .zoom-btn.mode-pill {
+      font-size: 11px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 0 9px;
+      color: #1e3a5f;
+    }
+
+    .zoom-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 42px;
+      text-align: center;
+      direction: ltr;
+    }
+
+    .cards-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px 40px;
+      display: none;
+      background: var(--bg);
+    }
+
+    .cards-view.active { display: block; }
+
+    .stage-band {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .stage-band-head {
+      padding: 12px 18px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .stage-band-head h3 { margin: 0; font-size: 15.5px; }
+    .stage-band-head span { font-size: 12px; opacity: 0.92; }
+
+    .stage-band-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .module-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fcfbf9;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .module-card:hover {
+      background: #fff;
+      border-color: #94a3b8;
+      transform: translateY(-1px);
+    }
+
+    .module-card.selected {
+      background: #fff;
+      border-width: 2px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .module-card h4 { margin: 0 0 5px; font-size: 14px; color: #0f172a; }
+    .module-card p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+    .inspector {
+      width: 465px;
+      max-width: 46vw;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      z-index: 28;
+      flex-shrink: 0;
+      transition: width 0.2s ease, opacity 0.2s ease;
+    }
+
+    .inspector.collapsed {
+      width: 0;
+      max-width: 0;
+      border-right: none;
+      overflow: hidden;
+      opacity: 0;
+    }
+
+    .inspector-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fcfbf9;
+      flex-shrink: 0;
+    }
+
+    .inspector-header-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--stage1);
+    }
+
+    .inspector-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .breadcrumb {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .breadcrumb strong { color: var(--text); }
+    .crumb-link { cursor: pointer; text-decoration: underline; color: #1e3a5f; }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid currentColor;
+    }
+
+    .node-title { margin: 0; font-size: 20px; font-weight: 700; color: #0f172a; line-height: 1.35; }
+
+    .diagnostic-q {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e3a5f;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      align-self: flex-start;
+    }
+
+    .card {
+      background: #faf8f4;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .card-text { margin: 0; font-size: 13.5px; line-height: 1.8; color: #1f2937; }
+
+    .example-card {
+      background: #f3f6fb;
+      border: 1px solid #cfdceb;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .example-text {
+      margin: 0;
+      font-family: "Amiri", "Traditional Arabic", serif;
+      font-size: 19px;
+      line-height: 1.9;
+      color: #0f172a;
+    }
+
+    .sections-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 2px 0 -2px;
+      padding: 0 2px;
+    }
+
+    .sections-toolbar-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .sections-toggle-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: #334155;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sections-toggle-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .inline-section {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .inline-section.hit-flash {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    @keyframes inspectorFlash {
+      0% { background: #fef3c7; border-color: #d97706; box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.28); }
+      35% { background: #fde68a; border-color: #b45309; box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.35); }
+      70% { background: #fef3c7; border-color: #d97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2); }
+      100% { background: #fff; border-color: var(--border); box-shadow: none; }
+    }
+
+    .jump-flash {
+      animation: inspectorFlash 2.2s ease-out 1;
+      border-radius: 10px;
+    }
+
+    .inline-section-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .inline-section-title::-webkit-details-marker { display: none; }
+
+    .inline-section-title::after {
+      content: "◂";
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .inline-section[open] > .inline-section-title {
+      padding-bottom: 7px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid #f0ece3;
+    }
+
+    .inline-section[open] > .inline-section-title::after {
+      transform: rotate(-90deg);
+      color: #0f172a;
+    }
+
+    .sub-block {
+      margin-top: 8px;
+      background: #faf9f5;
+      border: 1px solid #ece7dc;
+      border-radius: 9px;
+      padding: 8px 11px;
+    }
+
+    .sub-block-title {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e293b;
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .sub-block-title::-webkit-details-marker { display: none; }
+
+    .sub-block-title::after {
+      content: "◂";
+      font-size: 11px;
+      color: var(--muted);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .sub-block[open] > .sub-block-title {
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #e7e2d7;
+    }
+
+    .sub-block[open] > .sub-block-title::after {
+      transform: rotate(-90deg);
+      color: #0f172a;
+    }
+    .sub-block:first-of-type { margin-top: 4px; }
+
+    .sub-block-title {
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+
+    .callout-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-right: 4px solid #b45309;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+
+    .callout-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #92400e;
+      margin: 0 0 7px;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      line-height: 1.65;
+      margin-top: 4px;
+    }
+
+    .mini-table th {
+      background: #f3f0e8;
+      color: #1e293b;
+      font-weight: 700;
+      text-align: right;
+      padding: 6px 8px;
+      border: 1px solid #e2dccf;
+    }
+
+    .mini-table td {
+      padding: 6px 8px;
+      border: 1px solid #ebe6dc;
+      vertical-align: top;
+      color: #273242;
+    }
+
+    .mini-table tr:nth-child(even) td { background: #fcfbf9; }
+
+    .detail-list {
+      margin: 4px 0 0;
+      padding: 0 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+      line-height: 1.72;
+      color: #273242;
+    }
+
+    .pointer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .pointer-chip {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e3a5f;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pointer-chip:hover { background: #e2e8f0; border-color: #64748b; }
+
+    .children-section h4 { margin: 2px 0 8px; font-size: 12.5px; color: var(--muted); }
+
+    .child-btn {
+      width: 100%;
+      text-align: right;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+
+    .child-btn:hover { background: var(--surface-soft); border-color: #94a3b8; }
+    .back-btn { padding: 5px 10px; font-size: 11.5px; border-radius: 8px; }
+
+    @media (max-width: 980px) {
+      .workspace { flex-direction: column; }
+      .inspector {
+        width: 100%;
+        max-width: 100%;
+        height: 46vh;
+        border-right: none;
+        border-top: 1px solid var(--border);
+      }
+      .inspector.collapsed { height: 0; border-top: none; }
+      .search-wrap { width: 180px; }
+      .brand-sub, .canvas-legend { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">ع</div>
+        <div>
+          <h1 class="brand-title">معمارية الإعراب المنهجية <span>— النموذج السداسي التوليدي</span></h1>
+          <p class="brand-sub">١. آلة الإعراب ← ٢. النواة الإسنادية ← ٣. النواسخ (اختياري) ← ٤. المكمّلات والجر + ٥. مسار التوابع + ٦. إطار الجمل وحلقة الرجوع</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="history-nav" role="group" aria-label="سجل التنقل">
+          <button id="btn-nav-back" class="history-btn" title="السابق" aria-label="السابق" disabled>→</button>
+          <button id="btn-nav-forward" class="history-btn" title="التالي" aria-label="التالي" disabled>←</button>
+        </div>
+
+        <div class="view-switch">
+          <button id="tab-svg" class="view-tab active">المخطط الهندسي (SVG)</button>
+          <button id="tab-cards" class="view-tab">العرض التفصيلي (بطاقات)</button>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="search-input" class="search-input" type="text" placeholder="ابحث في القواعد أو الجداول أو الأمثلة (بدون تشكيل)..." autocomplete="off" />
+          <div id="search-results" class="search-results"></div>
+        </div>
+
+        <button id="btn-toggle-inspector" class="btn">إخفاء البطاقة</button>
+        <button id="btn-export" class="btn btn-primary" title="تصدير المخطط بصيغة متجهية SVG (1:1)">⬇ تصدير SVG</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section id="viewport" class="stage-viewport">
+        <div id="quick-bar" class="quick-bar">
+          <button class="q-pill active" data-focus="all">عرض الكل</button>
+          <button class="q-pill" data-focus="s1"><span class="q-dot" style="background:#1e3a5f"></span>١. الإعراب</button>
+          <button class="q-pill" data-focus="s2"><span class="q-dot" style="background:#1d4ed8"></span>٢. النواة</button>
+          <button class="q-pill" data-focus="s3"><span class="q-dot" style="background:#0f766e"></span>٣. النواسخ</button>
+          <button class="q-pill" data-focus="s4"><span class="q-dot" style="background:#b45309"></span>٤. المكمّلات</button>
+          <button class="q-pill" data-focus="s5"><span class="q-dot" style="background:#6d28d9"></span>٥. التوابع</button>
+          <button class="q-pill" data-focus="s6"><span class="q-dot" style="background:#9f1239"></span>٦. الجمل</button>
+        </div>
+
+        <svg id="diagram-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+        <div class="canvas-legend">
+          <span class="legend-item"><span class="legend-line"></span> مدخل الكلمة</span>
+          <span class="legend-item"><span class="legend-line blue"></span> مسار مباشر (فعلية + اسمية مجرّدة)</span>
+          <span class="legend-item"><span class="legend-line teal"></span> تعديل اختياري (النواسخ)</span>
+          <span class="legend-item"><span class="legend-line purple"></span> وراثة إعرابية (التوابع)</span>
+          <span class="legend-item"><span class="legend-line crimson"></span> حلقة رجوع (محل الجمل ← ٢–٥)</span>
+        </div>
+
+        <div class="zoom-controls">
+          <button id="scroll-mode-btn" class="zoom-btn mode-pill" title="تبديل وظيفة عجلة التمرير">التمرير: تحريك</button>
+          <button id="zoom-in" class="zoom-btn" title="تكبير (+)">+</button>
+          <span id="zoom-label" class="zoom-label">100%</span>
+          <button id="zoom-out" class="zoom-btn" title="تصغير (−)">−</button>
+          <button id="zoom-fit" class="zoom-btn" title="ملاءمة الشاشة (0)">⊡</button>
+        </div>
+      </section>
+
+      <section id="cards-view" class="cards-view"></section>
+
+      <aside id="inspector" class="inspector">
+        <div class="inspector-header">
+          <div class="inspector-header-title">
+            <span id="inspector-dot" class="dot"></span>
+            <span>البطاقة النحوية والشرح المنهجي الكامل</span>
+          </div>
+          <button id="btn-parent" class="btn back-btn" style="display:none;">↩ العودة للمرحلة</button>
+        </div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const GRAMMAR_DATA = /* __GRAMMAR_DATA__ */;
+
+    const STAGE_BOUNDS = {
+      all: { x: 0, y: 0, w: 1600, h: 930 },
+      s1:  { x: 1300, y: 120, w: 290, h: 610 },
+      s2:  { x: 925,  y: 120, w: 335, h: 430 },
+      s3:  { x: 590,  y: 120, w: 325, h: 430 },
+      s4:  { x: 250,  y: 120, w: 335, h: 430 },
+      s5:  { x: 245,  y: 530, w: 1010, h: 200 },
+      s6:  { x: 10,   y: 50,  w: 1280, h: 865 }
+    };
+
+    const NODE_BOUNDS = {};
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const SCENE_W = 1600, SCENE_H = 930;
+
+    function el(tag, attrs = {}, parent = null) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    function addText(parent, x, y, text, opts = {}) {
+      const t = el("text", {
+        x, y,
+        "text-anchor": "middle",
+        "dominant-baseline": "central",
+        "font-family": opts.font || "'IBM Plex Sans Arabic', 'SF Arabic', 'Geeza Pro', Tahoma, sans-serif",
+        "font-size": opts.size || 13.5,
+        "font-weight": opts.weight || 600,
+        fill: opts.fill || "#0f172a",
+        direction: "rtl",
+        "unicode-bidi": "plaintext"
+      }, parent);
+      t.textContent = text;
+      return t;
+    }
+
+    let selectedId = "s1_murab";
+    let tx = 0, ty = 0, scale = 1;
+    let scrollMode = "pan";
+    let animFrame = null;
+
+    function buildDiagram() {
+      const svg = document.getElementById("diagram-svg");
+      svg.innerHTML = "";
+
+      const defs = el("defs", {}, svg);
+      [
+        { id: "arrow-navy", color: "#1e3a5f" },
+        { id: "arrow-blue", color: "#1d4ed8" },
+        { id: "arrow-teal", color: "#0f766e" },
+        { id: "arrow-purple", color: "#6d28d9" },
+        { id: "arrow-crimson", color: "#9f1239" },
+        { id: "arrow-slate", color: "#64748b" }
+      ].forEach(m => {
+        const mk = el("marker", {
+          id: m.id, viewBox: "0 0 10 10", refX: "8.5", refY: "5",
+          markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse"
+        }, defs);
+        el("path", { d: "M 0 1.2 L 9 5 L 0 8.8 z", fill: m.color }, mk);
+      });
+
+      const vt = el("g", { id: "viewport-transform" }, svg);
+      const root = el("g", { id: "scene-root" }, vt);
+
+      // Architectural Plate Background
+      el("rect", {
+        x: 8, y: 8, width: 1584, height: 914, rx: 18,
+        fill: "#ffffff", stroke: "#e4ded2", "stroke-width": 1.5
+      }, root);
+
+      // Plate Header Labels (all centered for cross-renderer RTL SVG safety)
+      addText(root, 1375, 32, "معمارية الإعراب المنهجية — النموذج السداسي التوليدي", {
+        size: 16, weight: 700, fill: "#0f172a"
+      });
+      addText(root, 200, 32, "اتجاه التوليد والتحليل: يمين ← يسار", {
+        size: 12.5, weight: 600, fill: "#64748b"
+      });
+
+      // STAGE 6 OUTER CLAUSE FRAME (Wraps Stages 2, 3, 4, 5)
+      const g6Frame = el("g", { class: "svg-node", "data-id": "s6" }, root);
+      el("rect", {
+        x: 180, y: 66, width: 1090, height: 834, rx: 18,
+        fill: "#fff9fa", stroke: "#9f1239", "stroke-width": 2,
+        "stroke-dasharray": "10 6"
+      }, g6Frame);
+
+      const g6Pill = el("g", { class: "svg-node", "data-id": "s6" }, root);
+      el("rect", {
+        x: 560, y: 48, width: 350, height: 36, rx: 18,
+        fill: "#9f1239", stroke: "#881337", "stroke-width": 1.2
+      }, g6Pill);
+      addText(g6Pill, 735, 66, "٦. التركيب الكلي وأحكام الجمل (إطار الجملة)", {
+        size: 13.5, weight: 700, fill: "#ffffff"
+      });
+
+      // FLOW ARROWS & RAILS (Logically & Geometrically Verified!)
+      const gArrows = el("g", { id: "flow-arrows" }, root);
+
+      // 1 -> 2 Main Entrance Arrow
+      el("line", {
+        x1: 1320, y1: 350, x2: 1246, y2: 350,
+        stroke: "#1e3a5f", "stroke-width": 2.6,
+        "marker-end": "url(#arrow-navy)"
+      }, gArrows);
+      el("rect", { x: 1249, y: 318, width: 68, height: 22, rx: 6, fill: "#eef4fa", stroke: "#cbd5e1" }, gArrows);
+      addText(gArrows, 1283, 329, "تحديد العلامة", { size: 10.2, weight: 700, fill: "#1e3a5f" });
+
+      // 2 -> 3 Optional Nominal Nasikh Gate
+      el("line", {
+        x1: 950, y1: 350, x2: 904, y2: 350,
+        stroke: "#0f766e", "stroke-width": 2.4, "stroke-dasharray": "6 4",
+        "marker-end": "url(#arrow-teal)"
+      }, gArrows);
+      el("rect", { x: 902, y: 318, width: 46, height: 22, rx: 6, fill: "#f0fdfa", stroke: "#99f6e4" }, gArrows);
+      addText(gArrows, 925, 329, "بناسخ", { size: 10.5, weight: 700, fill: "#0f766e" });
+
+      // 3 -> 4 Post-Nasikh Nominal Clause
+      el("line", {
+        x1: 620, y1: 350, x2: 574, y2: 350,
+        stroke: "#0f766e", "stroke-width": 2.4,
+        "marker-end": "url(#arrow-teal)"
+      }, gArrows);
+      el("rect", { x: 572, y: 318, width: 46, height: 22, rx: 6, fill: "#f0fdfa", stroke: "#99f6e4" }, gArrows);
+      addText(gArrows, 595, 329, "منسوخة", { size: 10.5, weight: 700, fill: "#0f766e" });
+
+      // 2 -> 4 DIRECT BYPASS (Verbal + Bare Nominal clauses bypass Stage 3!)
+      el("path", {
+        d: "M 1095 162 L 1095 132 L 419 132 L 419 155",
+        fill: "none", stroke: "#1d4ed8", "stroke-width": 2.3,
+        "marker-end": "url(#arrow-blue)"
+      }, gArrows);
+      el("rect", {
+        x: 716, y: 120, width: 336, height: 24, rx: 12,
+        fill: "#eff6ff", stroke: "#93c5fd", "stroke-width": 1.1
+      }, gArrows);
+      addText(gArrows, 884, 132, "مسار مباشر: الجملة الفعلية + الاسمية المجرّدة (تتجاوز النواسخ)", {
+        size: 10.6, weight: 700, fill: "#1d4ed8"
+      });
+
+      // STAGE 6 RECURSION LOOP (Originates cleanly from Stage 6 strip, taps Stages 5, 4, 3, and 2!)
+      el("path", {
+        d: "M 270 798 L 216 798 L 216 100 L 1165 100 L 1165 155",
+        fill: "none", stroke: "#9f1239", "stroke-width": 2.2, "stroke-dasharray": "7 5",
+        "marker-end": "url(#arrow-crimson)"
+      }, gArrows);
+      // Tap into Stage 5 (Tawabi: الجملة النعتية والتابعة لجملة لها محل!)
+      el("line", {
+        x1: 216, y1: 650, x2: 263, y2: 650,
+        stroke: "#9f1239", "stroke-width": 2, "stroke-dasharray": "5 4",
+        "marker-end": "url(#arrow-crimson)"
+      }, gArrows);
+      // Tap drops into Stage 3 (x=675, clear of blue pill) and Stage 4 (x=345)
+      el("line", {
+        x1: 675, y1: 100, x2: 675, y2: 155,
+        stroke: "#9f1239", "stroke-width": 2, "stroke-dasharray": "5 4",
+        "marker-end": "url(#arrow-crimson)"
+      }, gArrows);
+      el("line", {
+        x1: 345, y1: 100, x2: 345, y2: 155,
+        stroke: "#9f1239", "stroke-width": 2, "stroke-dasharray": "5 4",
+        "marker-end": "url(#arrow-crimson)"
+      }, gArrows);
+
+      el("rect", {
+        x: 368, y: 88, width: 288, height: 24, rx: 12,
+        fill: "#fff1f2", stroke: "#fda4af", "stroke-width": 1.1
+      }, gArrows);
+      addText(gArrows, 512, 100, "حلقة رجوع: جمل لها محلّ تسدّ موقعاً في (٢–٥)", {
+        size: 10.8, weight: 700, fill: "#9f1239"
+      });
+
+      // Stage 5 Upward Orthogonal Tap Arrows into Stages 2, 3, 4 (exact centers)
+      [1095, 759, 419].forEach(txPos => {
+        el("line", {
+          x1: txPos, y1: 592, x2: txPos, y2: 544,
+          stroke: "#6d28d9", "stroke-width": 2.2,
+          "marker-end": "url(#arrow-purple)"
+        }, gArrows);
+        el("rect", {
+          x: txPos - 44, y: 557, width: 88, height: 20, rx: 9,
+          fill: "#f5f3ff", stroke: "#c4b5fd", "stroke-width": 1
+        }, gArrows);
+        addText(gArrows, txPos, 567, "وراثة إعرابية", {
+          size: 10.5, weight: 700, fill: "#6d28d9"
+        });
+      });
+
+      // Stage 6 Exit Path (Left out of Frame -> No Grammatical Position Card)
+      el("line", {
+        x1: 180, y1: 836, x2: 152, y2: 836,
+        stroke: "#64748b", "stroke-width": 2.2, "stroke-dasharray": "5 4",
+        "marker-end": "url(#arrow-slate)"
+      }, gArrows);
+
+      const gExit = el("g", { class: "svg-subnode", "data-id": "s6_no_mahall" }, root);
+      el("rect", {
+        x: 18, y: 760, width: 128, height: 116, rx: 12,
+        fill: "#f8fafc", stroke: "#94a3b8", "stroke-width": 1.6, "stroke-dasharray": "5 3"
+      }, gExit);
+      addText(gExit, 82, 784, "مسار الخروج", { size: 11, weight: 700, fill: "#64748b" });
+      addText(gExit, 82, 810, "جملة لا محلّ لها", { size: 12.5, weight: 700, fill: "#0f172a" });
+      addText(gExit, 82, 834, "ابتدائية • صلة", { size: 10.5, weight: 500, fill: "#475569" });
+      addText(gExit, 82, 854, "اعتراضية • قسم...", { size: 10.5, weight: 500, fill: "#475569" });
+
+      // HELPER FOR VERTICAL STAGE COLUMNS (Stages 1, 2, 3, 4)
+      function drawStageColumn(cfg) {
+        const g = el("g", { class: "svg-node", "data-id": cfg.id }, root);
+        NODE_BOUNDS[cfg.id] = { x: cfg.x - 20, y: cfg.y - 20, w: cfg.w + 40, h: cfg.h + 40 };
+
+        el("rect", {
+          x: cfg.x, y: cfg.y, width: cfg.w, height: cfg.h, rx: 14,
+          fill: cfg.bg, stroke: cfg.color, "stroke-width": cfg.dashed ? 2 : 1.8,
+          ...(cfg.dashed ? { "stroke-dasharray": "7 4" } : {})
+        }, g);
+
+        el("path", {
+          d: `M ${cfg.x} ${cfg.y + 14} Q ${cfg.x} ${cfg.y} ${cfg.x + 14} ${cfg.y} L ${cfg.x + cfg.w - 14} ${cfg.y} Q ${cfg.x + cfg.w} ${cfg.y} ${cfg.x + cfg.w} ${cfg.y + 14} L ${cfg.x + cfg.w} ${cfg.y + 58} L ${cfg.x} ${cfg.y + 58} Z`,
+          fill: cfg.color
+        }, g);
+
+        addText(g, cfg.x + cfg.w / 2, cfg.y + 22, cfg.title, {
+          size: 14.5, weight: 700, fill: "#ffffff"
+        });
+        addText(g, cfg.x + cfg.w / 2, cfg.y + 44, cfg.subtitle, {
+          size: 10.8, weight: 500, fill: "rgba(255,255,255,0.9)"
+        });
+
+        if (cfg.wings) {
+          let cursorY = cfg.y + 66;
+          cfg.wings.forEach((wing, wIdx) => {
+            addText(g, cfg.x + cfg.w / 2, cursorY + 7, wing.label, {
+              size: 10.5, weight: 700, fill: cfg.color
+            });
+            cursorY += 18;
+            wing.items.forEach(item => {
+              const cardH = wing.cardH;
+              const sg = el("g", { class: "svg-subnode", "data-id": item.id }, root);
+              NODE_BOUNDS[item.id] = { x: cfg.x - 10, y: cursorY - 16, w: cfg.w + 20, h: cardH + 32 };
+              el("rect", {
+                x: cfg.x + 12, y: cursorY, width: cfg.w - 24, height: cardH, rx: 8,
+                fill: "rgba(255,255,255,0.94)", stroke: cfg.itemStroke, "stroke-width": 1.2
+              }, sg);
+              addText(sg, cfg.x + cfg.w / 2, cursorY + cardH / 2 - 8.5, item.label, {
+                size: 12, weight: 700, fill: "#0f172a"
+              });
+              addText(sg, cfg.x + cfg.w / 2, cursorY + cardH / 2 + 9.5, item.sub, {
+                size: 10, weight: 500, fill: "#526071"
+              });
+              cursorY += cardH + 6;
+            });
+            if (wIdx === 0) {
+              el("line", {
+                x1: cfg.x + 18, y1: cursorY + 1, x2: cfg.x + cfg.w - 18, y2: cursorY + 1,
+                stroke: "#f59e0b", "stroke-width": 1.1, "stroke-dasharray": "4 3"
+              }, g);
+              cursorY += 8;
+            }
+          });
+          return;
+        }
+
+        const innerTop = cfg.y + 72;
+        const innerH = cfg.h - 86;
+        const gap = 11;
+        const n = cfg.items.length;
+        const cardH = Math.floor((innerH - gap * (n - 1)) / n);
+
+        cfg.items.forEach((item, idx) => {
+          const cy = innerTop + idx * (cardH + gap);
+          const sg = el("g", { class: "svg-subnode", "data-id": item.id }, root);
+          NODE_BOUNDS[item.id] = { x: cfg.x - 10, y: cy - 16, w: cfg.w + 20, h: cardH + 32 };
+          el("rect", {
+            x: cfg.x + 12, y: cy, width: cfg.w - 24, height: cardH, rx: 9,
+            fill: "rgba(255,255,255,0.94)", stroke: cfg.itemStroke, "stroke-width": 1.2
+          }, sg);
+          addText(sg, cfg.x + cfg.w / 2, cy + cardH / 2 - 9, item.label, {
+            size: 12.5, weight: 700, fill: "#0f172a"
+          });
+          addText(sg, cfg.x + cfg.w / 2, cy + cardH / 2 + 11, item.sub, {
+            size: 10.4, weight: 500, fill: "#526071"
+          });
+        });
+      }
+
+      // STAGE 1
+      drawStageColumn({
+        id: "s1",
+        x: 1320, y: 162, w: 256, h: 546,
+        color: "#1e3a5f", bg: "#f1f6fb", itemStroke: "#bfcfe0",
+        title: "١. آلة الإعراب والبناء",
+        subtitle: "كيف تُظهر الكلمةُ أثرَ العامل؟",
+        items: [
+          { id: "s1_murab", label: "المعرب والمبني", sub: "الأسماء • الأفعال • الحروف" },
+          { id: "s1_signs", label: "العلامات الأصلية والفرعية", sub: "الحركات • الحروف • الحذف" },
+          { id: "s1_taqdir", label: "التقدير الإعرابي", sub: "التعذّر • الثقل • اشتغال المحلّ" },
+          { id: "s1_mamnu", label: "الممنوع من الصرف", sub: "علّة واحدة أو علّتان • شروط الصرف" },
+          { id: "s1_mahall", label: "الإعراب المحلي والمصدر المؤوّل", sub: "جسر المبنيات والتراكيب للمواقع" }
+        ]
+      });
+
+      // STAGE 2
+      drawStageColumn({
+        id: "s2",
+        x: 950, y: 162, w: 290, h: 376,
+        color: "#1d4ed8", bg: "#eff6ff", itemStroke: "#bfdbfe",
+        title: "٢. النواة الإسنادية (العمدة)",
+        subtitle: "قطبا الإسناد وأشباه الفعل العاملة",
+        items: [
+          { id: "s2_musnad_ilayhi", label: "المُسند إليه (المحكوم عليه)", sub: "الفاعل • نائب الفاعل • المبتدأ" },
+          { id: "s2_musnad", label: "المُسند (المحكوم به)", sub: "الفعل التامّ • اسم الفعل • الخبر" },
+          { id: "s2_shibh_fil", label: "أشباه الفعل العاملة", sub: "المصدر • اسم الفاعل/المفعول • الصفة المشبّهة" }
+        ]
+      });
+
+      // STAGE 3
+      drawStageColumn({
+        id: "s3",
+        x: 620, y: 162, w: 278, h: 376,
+        color: "#0f766e", bg: "#f0fdfa", itemStroke: "#99f6e4", dashed: true,
+        title: "٣. النواسخ (تعديل اختياري)",
+        subtitle: "مُغيّرات إعراب النواة الاسمية",
+        items: [
+          { id: "s3_kana", label: "رافعٌ للاسم ناصبٌ للخبر", sub: "كان وأخواتها • كاد • أخوات ليس" },
+          { id: "s3_inna", label: "ناصبٌ للاسم رافعٌ للخبر", sub: "إنّ وأخواتها • لا النافية للجنس" },
+          { id: "s3_zanna", label: "ناصبٌ للركنين معاً", sub: "ظنّ وأخواتها • أعلم وأرى" }
+        ]
+      });
+
+      // STAGE 4 (2 Visually Divided Wings: المنصوبات + المجرورات)
+      drawStageColumn({
+        id: "s4",
+        x: 270, y: 162, w: 298, h: 376,
+        color: "#b45309", bg: "#fffbeb", itemStroke: "#fde68a",
+        title: "٤. المكمّلات والقيود",
+        subtitle: "المنصوبات (الفضلة) + المجرورات",
+        wings: [
+          {
+            label: "أ. المنصوبات (الفضلة)",
+            cardH: 44,
+            items: [
+              { id: "s4_mafail", label: "المفاعيل الخمسة", sub: "به • مطلق • لأجله • فيه • معه" },
+              { id: "s4_hal_tamyiz", label: "الحال والتمييز والاستثناء", sub: "الهيئة • الإبهام والعدد • الإخراج" },
+              { id: "s4_mahdhuf", label: "منصوبات بعامل محذوف", sub: "النداء • الاختصاص • التحذير والإغراء" }
+            ]
+          },
+          {
+            label: "ب. المجرورات (التقييد والربط)",
+            cardH: 45,
+            items: [
+              { id: "s4_jar", label: "حروف الجرّ والتعلّق", sub: "أصليّ • زائد • شبيه بالزائد + المتعلَّق" },
+              { id: "s4_idafa", label: "الإضافة", sub: "معنوية (تعريف/تخصيص) ولفظية" }
+            ]
+          }
+        ]
+      });
+
+      // STAGE 5 HORIZONTAL BUS
+      const g5 = el("g", { class: "svg-node", "data-id": "s5" }, root);
+      NODE_BOUNDS["s5"] = { x: 250, y: 575, w: 1010, h: 150 };
+      el("rect", {
+        x: 270, y: 592, width: 970, height: 116, rx: 14,
+        fill: "#f5f3ff", stroke: "#6d28d9", "stroke-width": 1.8
+      }, g5);
+      el("path", {
+        d: "M 270 606 Q 270 592 284 592 L 1226 592 Q 1240 592 1240 606 L 1240 626 L 270 626 Z",
+        fill: "#6d28d9"
+      }, g5);
+      addText(g5, 755, 609, "٥. التوابع (اللاحقات الإعرابية) — مسار عرضي يتّصل بأيّ اسم في (٢–٤) ويرث إعرابه (نعت ← بيان ← توكيد ← بدل ← نسق)", {
+        size: 12.2, weight: 700, fill: "#ffffff"
+      });
+
+      const s5Items = [
+        { id: "s5_nat", label: "النعت", sub: "الحقيقي والسببي والجملة" },
+        { id: "s5_tawkid", label: "التوكيد", sub: "اللفظي والمعنوي" },
+        { id: "s5_badal", label: "البدل", sub: "المقصود بالحكم بلا واسطة" },
+        { id: "s5_atf", label: "العطف", sub: "عطف النسق وعطف البيان" }
+      ];
+      const busW = 224, busGap = 15, busRight = 1226;
+      s5Items.forEach((item, i) => {
+        const cx = busRight - (i + 1) * busW - i * busGap;
+        const sg = el("g", { class: "svg-subnode", "data-id": item.id }, root);
+        NODE_BOUNDS[item.id] = { x: cx - 20, y: 616, w: busW + 40, h: 100 };
+        el("rect", {
+          x: cx, y: 636, width: busW, height: 60, rx: 9,
+          fill: "rgba(255,255,255,0.96)", stroke: "#c4b5fd", "stroke-width": 1.2
+        }, sg);
+        addText(sg, cx + busW / 2, 657, item.label, { size: 13, weight: 700, fill: "#0f172a" });
+        addText(sg, cx + busW / 2, 679, item.sub, { size: 10.6, weight: 500, fill: "#5b21b6" });
+      });
+
+      // STAGE 6 BOTTOM ROUTER STRIP
+      const g6Strip = el("g", { class: "svg-node", "data-id": "s6" }, root);
+      NODE_BOUNDS["s6"] = { x: 10, y: 50, w: 1280, h: 865 };
+      el("rect", {
+        x: 270, y: 744, width: 970, height: 132, rx: 14,
+        fill: "#fff1f2", stroke: "#f43f5e", "stroke-width": 1.5
+      }, g6Strip);
+      addText(g6Strip, 755, 764, "مكوّنات المرحلة ٦ — الروابط والأساليب الكبرى، موجّه محلّ الجمل (رجوع/خروج)، وضوابط الرتبة والحذف والتنازع", {
+        size: 12, weight: 700, fill: "#9f1239"
+      });
+
+      const s6Items = [
+        { id: "s6_connectors", label: "الأدوات والأساليب الجملية", sub: "الشرط والفاء • الاستفهام • القسم • التعجّب" },
+        { id: "s6_mahall", label: "الجمل التي لها محلّ (٧)", sub: "تدور عبر حلقة الرجوع ← (٢–٥)" },
+        { id: "s6_no_mahall", label: "الجمل التي لا محلّ لها (٧)", sub: "تغادر عبر مسار الخروج ←" },
+        { id: "s6_conflicts", label: "الرتبة والحذف والاشتغال", sub: "التقديم والتأخير • الحذف • التنازع" }
+      ];
+      s6Items.forEach((item, i) => {
+        const cx = busRight - (i + 1) * busW - i * busGap;
+        const sg = el("g", { class: "svg-subnode", "data-id": item.id }, root);
+        NODE_BOUNDS[item.id] = { x: cx - 20, y: 760, w: busW + 40, h: 120 };
+        el("rect", {
+          x: cx, y: 782, width: busW, height: 78, rx: 9,
+          fill: "rgba(255,255,255,0.97)", stroke: "#fda4af", "stroke-width": 1.2
+        }, sg);
+        addText(sg, cx + busW / 2, 809, item.label, { size: 12.2, weight: 700, fill: "#0f172a" });
+        addText(sg, cx + busW / 2, 834, item.sub, { size: 10.2, weight: 500, fill: "#881337" });
+      });
+
+      fitToBounds(STAGE_BOUNDS.all, false);
+      selectNode(selectedId);
+    }
+
+    // 1:1 PIXEL-SPACE TRANSFORM ENGINE + SOFT BOUNDS + SMOOTH ANIMATION
+    function clampTransform(nx, ny, ns) {
+      const vp = document.getElementById("viewport");
+      const vw = vp.clientWidth || 1000;
+      const vh = vp.clientHeight || 700;
+      const s = Math.min(2.6, Math.max(0.35, ns));
+      const minOverlap = 200;
+      const minX = minOverlap - SCENE_W * s;
+      const maxX = vw - minOverlap;
+      const minY = minOverlap - SCENE_H * s;
+      const maxY = vh - minOverlap;
+      return { x: Math.min(maxX, Math.max(minX, nx)), y: Math.min(maxY, Math.max(minY, ny)), s };
+    }
+
+    function applyTransform() {
+      const vt = document.getElementById("viewport-transform");
+      if (vt) vt.setAttribute("transform", `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${scale.toFixed(4)})`);
+      document.getElementById("zoom-label").textContent = Math.round(scale * 100) + "%";
+    }
+
+    function animateTo(targetX, targetY, targetS, duration = 320) {
+      if (animFrame) cancelAnimationFrame(animFrame);
+      const startX = tx, startY = ty, startS = scale;
+      const clamped = clampTransform(targetX, targetY, targetS);
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const ease = 1 - Math.pow(1 - p, 3);
+        tx = startX + (clamped.x - startX) * ease;
+        ty = startY + (clamped.y - startY) * ease;
+        scale = startS + (clamped.s - startS) * ease;
+        applyTransform();
+        if (p < 1) animFrame = requestAnimationFrame(step);
+        else animFrame = null;
+      }
+      animFrame = requestAnimationFrame(step);
+    }
+
+    function fitToBounds(box, animate = true) {
+      const vp = document.getElementById("viewport");
+      const vw = vp.clientWidth || 1000;
+      const vh = vp.clientHeight || 700;
+      const padTop = 58, padBottom = 56, padSide = 24;
+      const availW = Math.max(200, vw - padSide * 2);
+      const availH = Math.max(200, vh - padTop - padBottom);
+      const s = Math.min(2.2, Math.max(0.35, Math.min(availW / box.w, availH / box.h)));
+      const targetX = padSide + (availW - box.w * s) / 2 - box.x * s;
+      const targetY = padTop + (availH - box.h * s) / 2 - box.y * s;
+      if (animate) animateTo(targetX, targetY, s);
+      else {
+        const c = clampTransform(targetX, targetY, s);
+        tx = c.x; ty = c.y; scale = c.s;
+        applyTransform();
+      }
+    }
+
+    function zoomAtPoint(clientX, clientY, factor) {
+      const vp = document.getElementById("viewport");
+      const rect = vp.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      const nextS = Math.min(2.6, Math.max(0.35, scale * factor));
+      const worldX = (px - tx) / scale;
+      const worldY = (py - ty) / scale;
+      const c = clampTransform(px - worldX * nextS, py - worldY * nextS, nextS);
+      tx = c.x; ty = c.y; scale = c.s;
+      applyTransform();
+    }
+
+    const viewport = document.getElementById("viewport");
+    const activePointers = new Map();
+    let dragState = null;
+    let pinchState = null;
+
+    viewport.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".quick-bar, .zoom-controls, .canvas-legend")) return;
+      viewport.setPointerCapture(e.pointerId);
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2) {
+        const pts = [...activePointers.values()];
+        pinchState = {
+          dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+          midX: (pts[0].x + pts[1].x) / 2,
+          midY: (pts[0].y + pts[1].y) / 2
+        };
+        dragState = null;
+        return;
+      }
+
+      if (activePointers.size === 1) {
+        dragState = {
+          id: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          lastX: e.clientX,
+          lastY: e.clientY,
+          moved: false,
+          downTarget: e.target
+        };
+      }
+    });
+
+    viewport.addEventListener("pointermove", (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2 && pinchState) {
+        const pts = [...activePointers.values()];
+        const newDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const midX = (pts[0].x + pts[1].x) / 2;
+        const midY = (pts[0].y + pts[1].y) / 2;
+        if (pinchState.dist > 0) zoomAtPoint(midX, midY, newDist / pinchState.dist);
+        pinchState = { dist: newDist, midX, midY };
+        return;
+      }
+
+      if (dragState && dragState.id === e.pointerId) {
+        const dxTotal = e.clientX - dragState.startX;
+        const dyTotal = e.clientY - dragState.startY;
+        if (!dragState.moved && Math.hypot(dxTotal, dyTotal) > 6) {
+          dragState.moved = true;
+          viewport.classList.add("dragging");
+          if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
+        }
+        if (dragState.moved) {
+          const c = clampTransform(tx + (e.clientX - dragState.lastX), ty + (e.clientY - dragState.lastY), scale);
+          tx = c.x; ty = c.y;
+          applyTransform();
+        }
+        dragState.lastX = e.clientX;
+        dragState.lastY = e.clientY;
+      }
+    });
+
+    function endPointer(e) {
+      if (dragState && dragState.id === e.pointerId && !dragState.moved) {
+        const node = dragState.downTarget.closest("[data-id]");
+        if (node) selectNode(node.getAttribute("data-id"));
+      }
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchState = null;
+      if (dragState && dragState.id === e.pointerId) {
+        dragState = null;
+        viewport.classList.remove("dragging");
+      }
+    }
+    viewport.addEventListener("pointerup", endPointer);
+    viewport.addEventListener("pointercancel", endPointer);
+
+    viewport.addEventListener("dblclick", (e) => {
+      if (e.target.closest(".quick-bar, .zoom-controls, .canvas-legend")) return;
+      const node = e.target.closest("[data-id]");
+      if (node) {
+        const id = node.getAttribute("data-id");
+        selectNode(id);
+        if (NODE_BOUNDS[id]) fitToBounds(NODE_BOUNDS[id], true);
+      } else {
+        fitToBounds(STAGE_BOUNDS.all, true);
+        setQuickActive("all");
+      }
+    });
+
+    viewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
+      if (e.ctrlKey || e.metaKey || scrollMode === "zoom") {
+        const delta = Math.max(-120, Math.min(120, -e.deltaY));
+        const factor = Math.exp(delta * 0.0024);
+        zoomAtPoint(e.clientX, e.clientY, factor);
+      } else {
+        const c = clampTransform(tx - e.deltaX, ty - e.deltaY, scale);
+        tx = c.x; ty = c.y;
+        applyTransform();
+      }
+    }, { passive: false });
+
+    function setQuickActive(key) {
+      document.querySelectorAll(".q-pill").forEach(p => {
+        p.classList.toggle("active", p.getAttribute("data-focus") === key);
+      });
+    }
+
+    document.querySelectorAll(".q-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-focus");
+        setQuickActive(key);
+        fitToBounds(STAGE_BOUNDS[key] || STAGE_BOUNDS.all, true);
+        if (key !== "all") selectNode(key);
+      });
+    });
+
+    document.getElementById("zoom-in").addEventListener("click", () => {
+      const r = viewport.getBoundingClientRect();
+      zoomAtPoint(r.left + r.width / 2, r.top + r.height / 2, 1.2);
+    });
+    document.getElementById("zoom-out").addEventListener("click", () => {
+      const r = viewport.getBoundingClientRect();
+      zoomAtPoint(r.left + r.width / 2, r.top + r.height / 2, 0.83);
+    });
+    document.getElementById("zoom-fit").addEventListener("click", () => {
+      fitToBounds(STAGE_BOUNDS.all, true);
+      setQuickActive("all");
+    });
+
+    const scrollBtn = document.getElementById("scroll-mode-btn");
+    scrollBtn.addEventListener("click", () => {
+      scrollMode = scrollMode === "pan" ? "zoom" : "pan";
+      scrollBtn.textContent = scrollMode === "pan" ? "التمرير: تحريك" : "التمرير: تكبير";
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement.tagName === "INPUT") return;
+      const r = viewport.getBoundingClientRect();
+      if (e.key === "+" || e.key === "=") zoomAtPoint(r.left + r.width / 2, r.top + r.height / 2, 1.15);
+      else if (e.key === "-") zoomAtPoint(r.left + r.width / 2, r.top + r.height / 2, 0.87);
+      else if (e.key === "0") { fitToBounds(STAGE_BOUNDS.all, true); setQuickActive("all"); }
+      else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
+        const step = 70;
+        const dx = e.key === "ArrowLeft" ? step : e.key === "ArrowRight" ? -step : 0;
+        const dy = e.key === "ArrowUp" ? step : e.key === "ArrowDown" ? -step : 0;
+        const c = clampTransform(tx + dx, ty + dy, scale);
+        tx = c.x; ty = c.y; applyTransform();
+      }
+    });
+
+    // INSPECTOR RENDERING (PURE 2-LEVEL INLINE RULES, TABLES, CALLOUTS, POINTERS)
+    function renderTableHtml(headers, rows) {
+      return `
+        <table class="mini-table">
+          <thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderPointersHtml(pointers) {
+      if (!pointers || !pointers.length) return "";
+      return `
+        <div class="pointer-row">
+          ${pointers.map(p => `<button class="pointer-chip" data-jump="${p.target}" data-jump-label="${p.label.replace(/"/g, '&quot;')}">${p.label}</button>`).join("")}
+        </div>
+      `;
+    }
+
+    function renderSectionHtml(sec, idx) {
+      let inner = "";
+      if (sec.kind === "table") {
+        inner = renderTableHtml(sec.headers, sec.rows);
+      } else if (sec.kind === "list") {
+        inner = `<ul class="detail-list">${sec.items.map(x => `<li>${x}</li>`).join("")}</ul>`;
+      } else if (sec.kind === "blocks") {
+        inner = sec.blocks.map(b => {
+          let bHtml = `<details class="sub-block"><summary class="sub-block-title">${b.title}</summary>`;
+          if (b.table) bHtml += renderTableHtml(b.table.headers, b.table.rows);
+          if (b.bullets) bHtml += `<ul class="detail-list">${b.bullets.map(x => `<li>${x}</li>`).join("")}</ul>`;
+          if (b.callout) {
+            bHtml += `<div class="callout-box"><div class="callout-title">${b.callout.title}</div>${renderTableHtml(b.callout.table.headers, b.callout.table.rows)}</div>`;
+          }
+          bHtml += renderPointersHtml(b.pointers);
+          bHtml += `</details>`;
+          return bHtml;
+        }).join("");
+      }
+      inner += renderPointersHtml(sec.pointers);
+      const defaultOpen = sec.kind === "blocks" ? " open" : "";
+      return `<details class="inline-section" data-sec-idx="${idx}"${defaultOpen}><summary class="inline-section-title">${sec.heading}</summary>${inner}</details>`;
+    }
+
+    const navHistory = [];
+    let navIndex = -1;
+
+    function snapshotCurrentHistory() {
+      if (navIndex < 0 || !navHistory[navIndex]) return;
+      const bodyEl = document.getElementById("inspector-body");
+      navHistory[navIndex].tx = tx;
+      navHistory[navIndex].ty = ty;
+      navHistory[navIndex].scale = scale;
+      navHistory[navIndex].scrollTop = bodyEl ? bodyEl.scrollTop : 0;
+    }
+
+    function updateHistoryButtons() {
+      const backBtn = document.getElementById("btn-nav-back");
+      const fwdBtn = document.getElementById("btn-nav-forward");
+      if (!backBtn || !fwdBtn) return;
+
+      const hasBack = navIndex > 0;
+      const hasFwd = navIndex >= 0 && navIndex < navHistory.length - 1;
+      backBtn.disabled = !hasBack;
+      fwdBtn.disabled = !hasFwd;
+
+      const prevItem = hasBack ? GRAMMAR_DATA[navHistory[navIndex - 1].id] : null;
+      const nextItem = hasFwd ? GRAMMAR_DATA[navHistory[navIndex + 1].id] : null;
+      backBtn.title = prevItem ? `السابق: ${prevItem.title} (Alt+→)` : "السابق";
+      fwdBtn.title = nextItem ? `التالي: ${nextItem.title} (Alt+←)` : "التالي";
+    }
+
+    function navigateHistory(delta) {
+      const nextIdx = navIndex + delta;
+      if (nextIdx < 0 || nextIdx >= navHistory.length) return;
+      snapshotCurrentHistory();
+      navIndex = nextIdx;
+      const entry = navHistory[navIndex];
+      selectNode(entry.id, "", false);
+      const bodyEl = document.getElementById("inspector-body");
+      if (bodyEl) bodyEl.scrollTop = entry.scrollTop || 0;
+      if (typeof entry.tx === "number" && document.getElementById("viewport").style.display !== "none") {
+        animateTo(entry.tx, entry.ty, entry.scale, 280);
+      }
+      updateHistoryButtons();
+    }
+
+    function flashSvgNode(id) {
+      document.querySelectorAll("#diagram-svg .svg-flash").forEach(n => n.classList.remove("svg-flash"));
+      const nodes = document.querySelectorAll(`#diagram-svg [data-id="${id}"]`);
+      nodes.forEach(n => {
+        void n.getBoundingClientRect();
+        n.classList.add("svg-flash");
+        setTimeout(() => n.classList.remove("svg-flash"), 1900);
+      });
+    }
+
+    function findBestSectionForLabel(bodyEl, jumpLabel) {
+      const cleanLabel = normalizeArabic(jumpLabel.split("←")[0].replace(/[«»()]/g, " "));
+      const stopWords = new Set(["المرحلة", "انظر", "راجع", "في", "من", "على", "إلى", "عن", "أو", "مع", "اسم", "فعل", "حرف", "حكم"]);
+      const tokens = cleanLabel.split(/\s+/).filter(w => w.length >= 2 && !stopWords.has(w));
+      if (!tokens.length) return null;
+
+      const candidates = Array.from(bodyEl.querySelectorAll(".sub-block, .inline-section"));
+      let bestEl = null;
+      let bestScore = 0;
+      for (const el of candidates) {
+        const headingEl = el.querySelector(".sub-block-title, .inline-section-title");
+        const headingText = normalizeArabic(headingEl ? headingEl.textContent : "");
+        const fullText = normalizeArabic(el.textContent);
+        let score = 0;
+        for (const t of tokens) {
+          if (headingText.includes(t)) score += 3;
+          else if (fullText.includes(t)) score += 1;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestEl = el;
+        }
+      }
+      return bestScore >= 2 ? bestEl : null;
+    }
+
+    document.getElementById("btn-nav-back").addEventListener("click", () => navigateHistory(-1));
+    document.getElementById("btn-nav-forward").addEventListener("click", () => navigateHistory(1));
+
+    document.addEventListener("keydown", (e) => {
+      if (!e.altKey || e.metaKey || e.ctrlKey) return;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        navigateHistory(-1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        navigateHistory(1);
+      }
+    });
+
+    function selectNode(id, highlightQuery = "", recordHistory = true, jumpLabel = "") {
+      const item = GRAMMAR_DATA[id];
+      if (!item) return;
+      selectedId = id;
+
+      if (recordHistory && (!navHistory[navIndex] || navHistory[navIndex].id !== id)) {
+        snapshotCurrentHistory();
+        navHistory.splice(navIndex + 1);
+        navHistory.push({ id, tx, ty, scale, scrollTop: 0 });
+        navIndex = navHistory.length - 1;
+      }
+      updateHistoryButtons();
+
+      const inspectorEl = document.getElementById("inspector");
+      if (inspectorEl.classList.contains("collapsed") && highlightQuery) {
+        toggleInspector(false);
+      }
+
+      document.querySelectorAll("#diagram-svg [data-id]").forEach(n => {
+        n.classList.toggle("selected", n.getAttribute("data-id") === id);
+      });
+      document.querySelectorAll(".module-card").forEach(c => {
+        c.classList.toggle("selected", c.getAttribute("data-card-id") === id);
+      });
+
+      document.getElementById("inspector-dot").style.background = item.color;
+      const parentBtn = document.getElementById("btn-parent");
+      if (item.parent) {
+        parentBtn.style.display = "inline-flex";
+        parentBtn.onclick = () => selectNode(item.parent);
+      } else {
+        parentBtn.style.display = "none";
+      }
+
+      const parentObj = item.parent ? GRAMMAR_DATA[item.parent] : null;
+      const body = document.getElementById("inspector-body");
+      const sectionsList = item.sections || [];
+      const sectionsHtml = sectionsList.length
+        ? `<div class="sections-toolbar">
+            <span class="sections-toolbar-label">التفاصيل (${sectionsList.length})</span>
+            <button id="btn-toggle-all-sections" class="sections-toggle-btn" type="button">توسيع الكل</button>
+           </div>` + sectionsList.map((s, i) => renderSectionHtml(s, i)).join("")
+        : "";
+
+      let childrenHtml = "";
+      if (item.children && item.children.length) {
+        childrenHtml = `
+          <div class="children-section">
+            <h4>وحدات هذه المرحلة (${item.children.length}):</h4>
+            ${item.children.map(cid => {
+              const c = GRAMMAR_DATA[cid];
+              return `<button class="child-btn" data-jump="${cid}"><span>${c.title}</span><span>←</span></button>`;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        <div class="breadcrumb">
+          <span>النموذج السداسي</span><span>←</span>
+          ${parentObj ? `<span class="crumb-link" data-jump="${parentObj.id}">${parentObj.shortTitle}</span><span>←</span>` : ""}
+          <strong>${item.title}</strong>
+        </div>
+
+        <span class="stage-pill" style="color:${item.color};background:${item.bg || "#f8fafc"};">${item.stageNum}</span>
+        <h2 class="node-title">${item.title}</h2>
+        <div class="diagnostic-q">السؤال التشخيصي: ${item.question}</div>
+
+        <div class="card">
+          <span class="card-label">الضابط النحوي الجامع</span>
+          <p class="card-text">${item.rule}</p>
+        </div>
+
+        <div class="example-card">
+          <span class="card-label">الشاهد والمثال المشكول</span>
+          <p class="example-text">${item.example}</p>
+        </div>
+
+        ${sectionsHtml}
+        ${childrenHtml}
+      `;
+
+      body.scrollTop = 0;
+
+      body.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-jump");
+          const label = btn.getAttribute("data-jump-label") || "";
+          selectNode(target, "", true, label);
+          flashSvgNode(target);
+          if (NODE_BOUNDS[target] && document.getElementById("viewport").style.display !== "none") {
+            fitToBounds(NODE_BOUNDS[target], true);
+          }
+        });
+      });
+
+      const toggleAllBtn = document.getElementById("btn-toggle-all-sections");
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", () => {
+          const allDetails = body.querySelectorAll("details.inline-section, details.sub-block");
+          const anyClosed = Array.from(allDetails).some(d => !d.open);
+          allDetails.forEach(d => { d.open = anyClosed; });
+          toggleAllBtn.textContent = anyClosed ? "طي الكل" : "توسيع الكل";
+        });
+      }
+
+      if (jumpLabel) {
+        const targetSec = findBestSectionForLabel(body, jumpLabel) || body.querySelector(".card");
+        if (targetSec) {
+          if (targetSec.tagName === "DETAILS") targetSec.open = true;
+          const parentDetails = targetSec.parentElement && targetSec.parentElement.closest("details");
+          if (parentDetails) parentDetails.open = true;
+          targetSec.classList.add("jump-flash");
+          setTimeout(() => targetSec.classList.remove("jump-flash"), 2300);
+          requestAnimationFrame(() => {
+            targetSec.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        }
+      }
+
+      if (highlightQuery) {
+        const nq = normalizeArabic(highlightQuery);
+        const secs = body.querySelectorAll(".inline-section");
+        for (const s of secs) {
+          if (normalizeArabic(s.textContent).includes(nq)) {
+            if (s.tagName === "DETAILS") s.open = true;
+            s.querySelectorAll("details.sub-block").forEach(sub => {
+              if (normalizeArabic(sub.textContent).includes(nq)) sub.open = true;
+            });
+            s.classList.add("hit-flash");
+            s.scrollIntoView({ behavior: "smooth", block: "center" });
+            break;
+          }
+        }
+      }
+    }
+
+    function buildCardsView() {
+      const cv = document.getElementById("cards-view");
+      cv.innerHTML = ["s1", "s2", "s3", "s4", "s5", "s6"].map(sid => {
+        const st = GRAMMAR_DATA[sid];
+        return `
+          <div class="stage-band" style="border-color:${st.color}44;">
+            <div class="stage-band-head" style="background:${st.color};" data-card-stage="${sid}">
+              <h3>${st.title}</h3>
+              <span>${st.question}</span>
+            </div>
+            <div class="stage-band-grid">
+              ${st.children.map(cid => {
+                const c = GRAMMAR_DATA[cid];
+                return `
+                  <div class="module-card" data-card-id="${cid}" style="border-color:${c.color}33;">
+                    <h4>${c.title}</h4>
+                    <p>${c.question}</p>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      cv.querySelectorAll("[data-card-stage]").forEach(elH => {
+        elH.addEventListener("click", () => selectNode(elH.getAttribute("data-card-stage")));
+      });
+      cv.querySelectorAll("[data-card-id]").forEach(elC => {
+        elC.addEventListener("click", () => selectNode(elC.getAttribute("data-card-id")));
+      });
+    }
+
+    const tabSvg = document.getElementById("tab-svg");
+    const tabCards = document.getElementById("tab-cards");
+    const cardsView = document.getElementById("cards-view");
+
+    tabSvg.addEventListener("click", () => {
+      tabSvg.classList.add("active");
+      tabCards.classList.remove("active");
+      viewport.style.display = "block";
+      cardsView.classList.remove("active");
+      fitToBounds(STAGE_BOUNDS.all, false);
+    });
+
+    tabCards.addEventListener("click", () => {
+      tabCards.classList.add("active");
+      tabSvg.classList.remove("active");
+      viewport.style.display = "none";
+      cardsView.classList.add("active");
+    });
+
+    const btnToggleInspector = document.getElementById("btn-toggle-inspector");
+    function toggleInspector(forceCollapse = null) {
+      const insp = document.getElementById("inspector");
+      const collapse = forceCollapse !== null ? forceCollapse : !insp.classList.contains("collapsed");
+      insp.classList.toggle("collapsed", collapse);
+      btnToggleInspector.textContent = collapse ? "إظهار البطاقة" : "إخفاء البطاقة";
+      setTimeout(() => {
+        if (viewport.style.display !== "none") fitToBounds(STAGE_BOUNDS.all, true);
+      }, 220);
+    }
+    btnToggleInspector.addEventListener("click", () => toggleInspector());
+
+    function normalizeArabic(str) {
+      return (str || "")
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .toLowerCase()
+        .trim();
+    }
+
+    function flattenText(item) {
+      const parts = [item.title, item.question, item.rule, item.example];
+      (item.sections || []).forEach(sec => {
+        parts.push(sec.heading);
+        if (sec.items) parts.push(...sec.items);
+        if (sec.rows) sec.rows.forEach(r => parts.push(...r));
+        (sec.blocks || []).forEach(b => {
+          parts.push(b.title);
+          if (b.bullets) parts.push(...b.bullets);
+          if (b.table) b.table.rows.forEach(r => parts.push(...r));
+          if (b.callout) {
+            parts.push(b.callout.title);
+            b.callout.table.rows.forEach(r => parts.push(...r));
+          }
+        });
+      });
+      return normalizeArabic(parts.join(" "));
+    }
+
+    const searchIndex = Object.values(GRAMMAR_DATA).map(item => ({
+      id: item.id,
+      item,
+      text: flattenText(item)
+    }));
+
+    const searchInput = document.getElementById("search-input");
+    const searchResults = document.getElementById("search-results");
+
+    function clearSearchHighlights() {
+      document.querySelectorAll(".search-hit").forEach(n => n.classList.remove("search-hit"));
+    }
+
+    searchInput.addEventListener("input", () => {
+      const raw = searchInput.value.trim();
+      const q = normalizeArabic(raw);
+      clearSearchHighlights();
+      if (!q) {
+        searchResults.classList.remove("open");
+        searchResults.innerHTML = "";
+        return;
+      }
+
+      const matches = searchIndex.filter(entry => entry.text.includes(q));
+      matches.forEach(m => {
+        document.querySelectorAll(`#diagram-svg [data-id="${m.id}"]`).forEach(n => n.classList.add("search-hit"));
+      });
+
+      if (!matches.length) {
+        searchResults.innerHTML = `<div class="search-item"><span class="search-item-meta">لا توجد نتائج مطابقة.</span></div>`;
+      } else {
+        searchResults.innerHTML = matches.map(m => `
+          <div class="search-item" data-pick="${m.id}">
+            <span class="search-item-title">${m.item.title}</span>
+            <span class="search-item-meta">${m.item.stageNum} — ${m.item.question}</span>
+          </div>
+        `).join("");
+        searchResults.querySelectorAll("[data-pick]").forEach(elItem => {
+          elItem.addEventListener("click", () => {
+            const pickId = elItem.getAttribute("data-pick");
+            selectNode(pickId, raw);
+            if (NODE_BOUNDS[pickId] && viewport.style.display !== "none") {
+              fitToBounds(NODE_BOUNDS[pickId], true);
+            }
+            searchResults.classList.remove("open");
+          });
+        });
+      }
+      searchResults.classList.add("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-wrap")) searchResults.classList.remove("open");
+    });
+
+    document.getElementById("btn-export").addEventListener("click", () => {
+      const orig = document.getElementById("diagram-svg");
+      const clone = orig.cloneNode(true);
+      clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      clone.setAttribute("width", String(SCENE_W));
+      clone.setAttribute("height", String(SCENE_H));
+      clone.setAttribute("viewBox", `0 0 ${SCENE_W} ${SCENE_H}`);
+      const vt = clone.querySelector("#viewport-transform");
+      if (vt) vt.removeAttribute("transform");
+      clone.querySelectorAll(".selected, .search-hit").forEach(n => n.classList.remove("selected", "search-hit"));
+
+      const source = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+      const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "arabic_grammar_architecture_v2.svg";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener("resize", () => {
+      if (viewport.style.display !== "none") fitToBounds(STAGE_BOUNDS.all, false);
+    });
+
+    buildCardsView();
+    buildDiagram();
+  </script>
+</body>
+</html>
