@@ -1300,6 +1300,89 @@
       color: var(--text);
     }
 
+    .about-tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .about-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .about-tab.active {
+      background: #fff;
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .about-pane { display: none; flex-direction: column; gap: 14px; }
+    .about-pane.active { display: flex; }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #fcfbf9;
+      border: 1px solid #ece7dc;
+    }
+
+    .guide-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1e3a5f;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .guide-step-body {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #273242;
+    }
+
+    .guide-step-body strong {
+      color: #0f172a;
+    }
+
+    .guide-kbd {
+      display: inline-block;
+      padding: 0 6px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0 1px;
+    }
+
     .about-header {
       display: flex;
       align-items: center;
@@ -1438,6 +1521,7 @@
           <div id="search-results" class="search-results"></div>
         </div>
 
+        <button id="btn-guide" class="btn" title="دليل سريع لاستخدام المخطط والتظليل والطبقات">كيف تستخدم الخريطة</button>
         <button id="btn-about" class="btn" title="عن المعمارية ومنهجها">عن المعمارية</button>
         <button id="btn-toggle-inspector" class="btn">إخفاء البطاقة</button>
         <button id="btn-export" class="btn btn-primary" title="تصدير المخطط بصيغة متجهية SVG (1:1)">⬇ تصدير SVG</button>
@@ -1505,19 +1589,54 @@
   <div id="about-modal" class="about-overlay" role="dialog" aria-modal="true" aria-labelledby="about-title">
     <div class="about-card">
       <div class="about-header">
-        <h2 id="about-title">عن المعمارية ومنهجها</h2>
+        <div class="about-tabs" role="tablist">
+          <button id="modal-tab-about" class="about-tab active" type="button" role="tab" aria-selected="true">عن المعمارية ومنهجها</button>
+          <button id="modal-tab-guide" class="about-tab" type="button" role="tab" aria-selected="false">كيف تستخدم الخريطة</button>
+        </div>
         <button id="btn-about-close" class="about-close" type="button" aria-label="إغلاق">×</button>
       </div>
       <div class="about-body">
-        <p class="about-tagline">قِلّةُ الأصول، وسَعةُ التفريع: خريطةٌ تفسيريةٌ لترابط أبواب النحو.</p>
-        <p class="about-lead">تقوم هذه المعمارية على ردِّ الظواهر النحوية المتعدّدة إلى أصولٍ تفسيريةٍ مشتركة، وكشفِ العلاقات التي تجمع بين الأبواب المختلفة؛ فلا يُحفَظ الحكمُ منعزلاً عن علّته، ولا تُدرَس الظاهرةُ منفصلةً عن نظائرها، بل يُستعاض عن كثرة المحفوظات بقلّة الأصول وسعةِ ما يتفرّع عنها.</p>
-        <h3 class="about-subtitle">مبادئ البناء:</h3>
-        <ul class="about-principles">
-          <li><strong>لا حكمَ بلا علّة:</strong> تُربَط كلُّ عقدةٍ رئيسةٍ بأصلها التفسيري، لا بمجرّد تسميتها الاصطلاحية.</li>
-          <li><strong>ربطُ النظائر لا تكرارُها:</strong> القاعدةُ الواحدةُ التي تُشغِّل أبوابًا متعدّدة—كالتعلّق والضمير المستتر في الخبر والحال والنعت والصلة—تُعرَّف مرّةً واحدة وتُوصَل بمواضعها.</li>
-          <li><strong>الأصولُ على الخريطة، والتفاصيلُ في اللوحة الجانبية:</strong> تبقى المبادئُ التوليدية ظاهرةً على السطح البصري، وتُطوى القوائمُ التفصيلية—كروابط الجملة العشرة—على بُعد نقرةٍ واحدة.</li>
-          <li><strong>بُعدان متكاملان دون مرحلةٍ سابعة:</strong> <em>المنظومات الست</em> تُحدّد أين تقع الظاهرة وما وظيفتها، و<em>الضوابط المشتركة السبعة</em> تكشف الأصول التفسيرية العابرة التي تُفسّر سلوكها عبر النظام كلّه.</li>
-        </ul>
+        <div id="modal-pane-about" class="about-pane active">
+          <p class="about-tagline" id="about-title">قِلّةُ الأصول، وسَعةُ التفريع: خريطةٌ تفسيريةٌ لترابط أبواب النحو.</p>
+          <p class="about-lead">تقوم هذه المعمارية على ردِّ الظواهر النحوية المتعدّدة إلى أصولٍ تفسيريةٍ مشتركة، وكشفِ العلاقات التي تجمع بين الأبواب المختلفة؛ فلا يُحفَظ الحكمُ منعزلاً عن علّته، ولا تُدرَس الظاهرةُ منفصلةً عن نظائرها، بل يُستعاض عن كثرة المحفوظات بقلّة الأصول وسعةِ ما يتفرّع عنها.</p>
+          <h3 class="about-subtitle">مبادئ البناء:</h3>
+          <ul class="about-principles">
+            <li><strong>لا حكمَ بلا علّة:</strong> تُربَط كلُّ عقدةٍ رئيسةٍ بأصلها التفسيري، لا بمجرّد تسميتها الاصطلاحية.</li>
+            <li><strong>ربطُ النظائر لا تكرارُها:</strong> القاعدةُ الواحدةُ التي تُشغِّل أبوابًا متعدّدة—كالتعلّق والضمير المستتر في الخبر والحال والنعت والصلة—تُعرَّف مرّةً واحدة وتُوصَل بمواضعها.</li>
+            <li><strong>الأصولُ على الخريطة، والتفاصيلُ في اللوحة الجانبية:</strong> تبقى المبادئُ التوليدية ظاهرةً على السطح البصري، وتُطوى القوائمُ التفصيلية—كروابط الجملة العشرة—على بُعد نقرةٍ واحدة.</li>
+            <li><strong>بُعدان متكاملان دون مرحلةٍ سابعة:</strong> <em>المنظومات الست</em> تُحدّد أين تقع الظاهرة وما وظيفتها، و<em>الضوابط المشتركة السبعة</em> تكشف الأصول التفسيرية العابرة التي تُفسّر سلوكها عبر النظام كلّه.</li>
+          </ul>
+        </div>
+
+        <div id="modal-pane-guide" class="about-pane">
+          <p class="about-lead">تجمع الخريطة بين بُعدَين: <strong>أين</strong> تقع الظاهرة (المراحل الست من اليمين إلى اليسار)، و<strong>لماذا</strong> تتصرّف هكذا (الضوابط المشتركة السبعة). وهذه أبرز أدوات التفاعل:</p>
+          <div class="guide-grid">
+            <div class="guide-step">
+              <span class="guide-num">١</span>
+              <div class="guide-step-body"><strong>قراءة المراحل والنقر للتفاصيل:</strong> انقر على أيّ مرحلة أو وحدة أو شارة محورية (مثل <span class="guide-kbd">المتعلَّق + الضمير</span> أو <span class="guide-kbd">الروابط</span>) لتظهر في اللوحة الجانبية: الصيغة المختصرة، والضابط، والمثال، والجداول المطوية.</div>
+            </div>
+            <div class="guide-step">
+              <span class="guide-num">٢</span>
+              <div class="guide-step-body"><strong>التظليل بالضوابط المشتركة:</strong> اضغط <span class="guide-kbd">✦ تظليل بالضوابط</span> في الشريط العلوي للخريطة (أو أيّ وسم <span class="guide-kbd">✦</span> أعلى البطاقة الجانبية)؛ فتخفت العقد الأخرى وتُضيء جميع المواضع التي يحكمها ذلك الضابط عبر المراحل الست.</div>
+            </div>
+            <div class="guide-step">
+              <span class="guide-num">٣</span>
+              <div class="guide-step-body"><strong>طبقات الخريطة عند الحاجة:</strong> يظهر المخطط افتراضياً بالمسار الأساسي دون تزاحم؛ استخدم أزرار <span class="guide-kbd">الطبقات:</span> أسفل اليمين لإظهار أو إخفاء <strong>حلقة الرجوع</strong>، و<strong>مسار الخروج</strong>، و<strong>امتداد المتعلَّق</strong> (أو <span class="guide-kbd">الكل</span>).</div>
+            </div>
+            <div class="guide-step">
+              <span class="guide-num">٤</span>
+              <div class="guide-step-body"><strong>التحريك والتكبير وسجلّ التنقّل:</strong> اسحب الخريطة للتحريك، واستخدم <span class="guide-kbd">+</span> <span class="guide-kbd">−</span> <span class="guide-kbd">⊡</span> أو النقر المزدوج للتركيز. بعد النقر على أيّ رابط داخلي، اضغط <span class="guide-kbd">→</span> أو <span class="guide-kbd">Alt+→</span> للرجوع إلى الموضع السابق بالزوم نفسه.</div>
+            </div>
+            <div class="guide-step">
+              <span class="guide-num">٥</span>
+              <div class="guide-step-body"><strong>توسيع اللوحة الجانبية والبحث:</strong> اسحب الفاصل الرأسي للوحة الجانبية لتوسيعها عند قراءة الجداول (وانقر عليه مرتين لإعادة الضبط)، ويمكنك البحث في القواعد والأمثلة دون تشكيل من شريط البحث.</div>
+            </div>
+            <div class="guide-step">
+              <span class="guide-num">٦</span>
+              <div class="guide-step-body"><strong>ثلاثة عروض متكاملة + تصدير:</strong> بدّل أعلى الشاشة بين <span class="guide-kbd">المخطط الهندسي (SVG)</span> و<span class="guide-kbd">العرض التفصيلي (بطاقات)</span> و<span class="guide-kbd">الضوابط المشتركة (٧)</span>، أو احفظ نسخة متجهية عبر <span class="guide-kbd">⬇ تصدير SVG</span>.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -5729,12 +5848,33 @@
     });
 
     const btnAbout = document.getElementById("btn-about");
+    const btnGuide = document.getElementById("btn-guide");
     const aboutModal = document.getElementById("about-modal");
     const btnAboutClose = document.getElementById("btn-about-close");
-    function setAboutOpen(open) {
+    const modalTabAbout = document.getElementById("modal-tab-about");
+    const modalTabGuide = document.getElementById("modal-tab-guide");
+    const modalPaneAbout = document.getElementById("modal-pane-about");
+    const modalPaneGuide = document.getElementById("modal-pane-guide");
+
+    function setModalTab(tab) {
+      const isGuide = tab === "guide";
+      modalTabAbout.classList.toggle("active", !isGuide);
+      modalTabGuide.classList.toggle("active", isGuide);
+      modalTabAbout.setAttribute("aria-selected", String(!isGuide));
+      modalTabGuide.setAttribute("aria-selected", String(isGuide));
+      modalPaneAbout.classList.toggle("active", !isGuide);
+      modalPaneGuide.classList.toggle("active", isGuide);
+    }
+
+    function setAboutOpen(open, tab = "about") {
+      if (open) setModalTab(tab);
       aboutModal.classList.toggle("open", open);
     }
-    btnAbout.addEventListener("click", () => setAboutOpen(true));
+
+    btnAbout.addEventListener("click", () => setAboutOpen(true, "about"));
+    btnGuide.addEventListener("click", () => setAboutOpen(true, "guide"));
+    modalTabAbout.addEventListener("click", () => setModalTab("about"));
+    modalTabGuide.addEventListener("click", () => setModalTab("guide"));
     btnAboutClose.addEventListener("click", () => setAboutOpen(false));
     aboutModal.addEventListener("click", (e) => {
       if (e.target === aboutModal) setAboutOpen(false);
